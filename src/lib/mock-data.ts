@@ -1239,3 +1239,82 @@ export const routineReportSlots: RoutineReportSlot[] = [
   { id: 'rr-7', site: 'Apapa Warehouse', staffId: 'staff-ibrahim', expectedTime: minsAgo(140), report: null },
 ];
 
+export interface PatrolScanRecord {
+  checkpointId: string;
+  scannedAt: string | null;
+  geofenceResult: 'INSIDE' | 'OUTSIDE' | 'UNKNOWN';
+  flagged: boolean;
+  flagReason?: 'OUT_OF_ORDER' | 'OUTSIDE_WINDOW' | 'OUTSIDE_AREA' | 'MANUAL_CODE_ENTRY';
+  accuracyMeters?: number;
+  device?: string;
+}
+
+export interface PatrolRunRecord {
+  id: string;
+  siteId: string;
+  routeId: string;
+  date: string;
+  staffId: string;
+  windowStart: string;
+  windowEnd: string;
+  status: 'COMPLETED' | 'INCOMPLETE' | 'MISSED' | 'IN_PROGRESS' | 'PENDING' | 'CANCELLED';
+  scans: PatrolScanRecord[];
+}
+
+export const patrolRuns: PatrolRunRecord[] = [
+  {
+    id: 'run-1',
+    siteId: 'site-lekki',
+    routeId: 'route-night-perimeter',
+    date: isoDate(todayDate),
+    staffId: 'staff-chinedu',
+    windowStart: minsAgo(60),
+    windowEnd: minsAgo(-60),
+    status: 'IN_PROGRESS',
+    scans: [
+      { checkpointId: 'cp-lk-01', scannedAt: minsAgo(35), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-02', scannedAt: minsAgo(32), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-04', scannedAt: minsAgo(28), geofenceResult: 'INSIDE', flagged: true, flagReason: 'OUT_OF_ORDER', accuracyMeters: 9, device: 'Tecno Spark 10, Android 13' },
+      { checkpointId: 'cp-lk-03', scannedAt: null, geofenceResult: 'UNKNOWN', flagged: false },
+      { checkpointId: 'cp-lk-05', scannedAt: null, geofenceResult: 'UNKNOWN', flagged: false },
+      { checkpointId: 'cp-lk-06', scannedAt: null, geofenceResult: 'UNKNOWN', flagged: false },
+    ],
+  },
+  {
+    id: 'run-2',
+    siteId: 'site-lekki',
+    routeId: 'route-night-perimeter',
+    date: isoDate(new Date(todayDate.getTime() - 86_400_000)),
+    staffId: 'staff-musa',
+    windowStart: minsAgo(1500),
+    windowEnd: minsAgo(1380),
+    status: 'COMPLETED',
+    scans: [
+      { checkpointId: 'cp-lk-01', scannedAt: minsAgo(1470), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-02', scannedAt: minsAgo(1465), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-03', scannedAt: minsAgo(1460), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-04', scannedAt: minsAgo(1455), geofenceResult: 'OUTSIDE', flagged: true, flagReason: 'OUTSIDE_AREA', accuracyMeters: 38, device: 'Samsung Galaxy A14, Android 14' },
+      { checkpointId: 'cp-lk-05', scannedAt: minsAgo(1450), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-06', scannedAt: minsAgo(1445), geofenceResult: 'INSIDE', flagged: false },
+    ],
+  },
+  {
+    id: 'run-3',
+    siteId: 'site-lekki',
+    routeId: 'route-night-perimeter',
+    date: isoDate(new Date(todayDate.getTime() - 2 * 86_400_000)),
+    staffId: 'staff-chinedu',
+    windowStart: minsAgo(2940),
+    windowEnd: minsAgo(2820),
+    status: 'INCOMPLETE',
+    scans: [
+      { checkpointId: 'cp-lk-01', scannedAt: minsAgo(2900), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-02', scannedAt: minsAgo(2895), geofenceResult: 'INSIDE', flagged: false },
+      { checkpointId: 'cp-lk-03', scannedAt: minsAgo(2800), geofenceResult: 'INSIDE', flagged: true, flagReason: 'OUTSIDE_WINDOW', accuracyMeters: 11, device: 'Tecno Spark 10, Android 13' },
+      { checkpointId: 'cp-lk-04', scannedAt: null, geofenceResult: 'UNKNOWN', flagged: false },
+      { checkpointId: 'cp-lk-05', scannedAt: null, geofenceResult: 'UNKNOWN', flagged: false },
+      { checkpointId: 'cp-lk-06', scannedAt: minsAgo(2780), geofenceResult: 'INSIDE', flagged: true, flagReason: 'MANUAL_CODE_ENTRY', accuracyMeters: 10, device: 'Tecno Spark 10, Android 13' },
+    ],
+  },
+];
+
