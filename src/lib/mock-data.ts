@@ -977,19 +977,41 @@ export interface ShiftRecord {
   date: string;
   startTime: string;
   endTime: string;
+  requiredGuards: number;
   status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
   assignedGuards: ShiftAssignmentDetail[];
   patrolPlanNames: string[];
   handoverStatus: 'PENDING' | 'OUTGOING_SUBMITTED' | 'AWAITING_ACKNOWLEDGEMENT' | 'COMPLETED' | 'DISPUTED' | 'ESCALATED' | 'CANCELLED';
 }
 
+function mondayOfWeek(date: Date): Date {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = (day === 0 ? -6 : 1) - day;
+  d.setDate(d.getDate() + diff);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function isoDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+const todayDate = new Date(now);
+export const rosterWeekStart = isoDate(mondayOfWeek(todayDate));
+const todayDayIndex = Math.round((todayDate.getTime() - mondayOfWeek(todayDate).getTime()) / 86_400_000);
+
 export const shifts: ShiftRecord[] = [
   {
     id: 'shift-lekki-night',
     siteId: 'site-lekki',
-    date: '2026-12-12',
+    date: isoDate(todayDate),
     startTime: '19:00',
     endTime: '07:00',
+    requiredGuards: 2,
     status: 'IN_PROGRESS',
     assignedGuards: [
       { staffId: 'staff-chinedu', attendanceStatus: 'CHECKED_IN', checkInTime: minsAgo(4) },
@@ -1001,12 +1023,90 @@ export const shifts: ShiftRecord[] = [
   {
     id: 'shift-lekki-day',
     siteId: 'site-lekki',
-    date: '2026-12-12',
+    date: isoDate(todayDate),
     startTime: '07:00',
     endTime: '19:00',
+    requiredGuards: 1,
     status: 'COMPLETED',
     assignedGuards: [{ staffId: 'staff-emeka', attendanceStatus: 'COMPLETED', checkInTime: minsAgo(780) }],
     patrolPlanNames: [],
     handoverStatus: 'COMPLETED',
   },
 ];
+
+interface RosterPattern {
+  siteId: string;
+  startTime: string;
+  endTime: string;
+  requiredGuards: number;
+  patrolPlanNames: string[];
+  assignedByDay: string[][];
+}
+
+const rosterPatterns: RosterPattern[] = [
+  {
+    siteId: 'site-lekki',
+    startTime: '19:00',
+    endTime: '07:00',
+    requiredGuards: 2,
+    patrolPlanNames: ['Night perimeter'],
+    assignedByDay: [
+      ['staff-chinedu', 'staff-musa'],
+      ['staff-chinedu', 'staff-musa'],
+      ['staff-chinedu'],
+      ['staff-chinedu', 'staff-musa'],
+      ['staff-chinedu', 'staff-musa'],
+      ['staff-chinedu', 'staff-musa'],
+      ['staff-chinedu', 'staff-musa'],
+    ],
+  },
+  {
+    siteId: 'site-admiralty',
+    startTime: '19:00',
+    endTime: '07:00',
+    requiredGuards: 1,
+    patrolPlanNames: [],
+    assignedByDay: Array.from({ length: 7 }, () => ['staff-blessing']),
+  },
+  {
+    siteId: 'site-bluewater',
+    startTime: '06:00',
+    endTime: '18:00',
+    requiredGuards: 1,
+    patrolPlanNames: [],
+    assignedByDay: [[], [], [], [], [], [], ['staff-tunde']],
+  },
+  {
+    siteId: 'site-apapa',
+    startTime: '19:00',
+    endTime: '07:00',
+    requiredGuards: 1,
+    patrolPlanNames: [],
+    assignedByDay: [['staff-ibrahim'], ['staff-ibrahim'], ['staff-samuel'], ['staff-ibrahim'], ['staff-ibrahim'], ['staff-ibrahim'], ['staff-ibrahim']],
+  },
+];
+
+export const rosterShifts: ShiftRecord[] = rosterPatterns.flatMap((pattern) =>
+  pattern.assignedByDay
+    .map((staffIds, dayIndex) => {
+      if (pattern.siteId === 'site-lekki' && pattern.startTime === '19:00' && dayIndex === todayDayIndex) return null;
+      const date = new Date(mondayOfWeek(todayDate));
+      date.setDate(date.getDate() + dayIndex);
+      const record: ShiftRecord = {
+        id: `roster-${pattern.siteId}-${dayIndex}`,
+        siteId: pattern.siteId,
+        date: isoDate(date),
+        startTime: pattern.startTime,
+        endTime: pattern.endTime,
+        requiredGuards: pattern.requiredGuards,
+        status: dayIndex === todayDayIndex ? 'IN_PROGRESS' : dayIndex < todayDayIndex ? 'COMPLETED' : 'SCHEDULED',
+        assignedGuards: staffIds.map((staffId) => ({ staffId, attendanceStatus: 'ASSIGNED' as const, checkInTime: null })),
+        patrolPlanNames: pattern.patrolPlanNames,
+        handoverStatus: 'PENDING',
+      };
+      return record;
+    })
+    .filter((record): record is ShiftRecord => record !== null),
+);
+
+shifts.push(...rosterShifts);
