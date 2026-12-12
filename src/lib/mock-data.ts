@@ -1584,3 +1584,31 @@ export const lateCheckInsByDayOfWeek = [
   { label: 'Sun', value: 1 },
 ];
 
+export type ReportType = 'ATTENDANCE' | 'PATROL_COMPLIANCE' | 'INSPECTIONS' | 'HANDOVERS' | 'INCIDENTS' | 'ROUTINE_ACTIVITY' | 'ALERTS';
+
+export const reportTypes: { id: ReportType; label: string }[] = [
+  { id: 'ATTENDANCE', label: 'Attendance' },
+  { id: 'PATROL_COMPLIANCE', label: 'Patrol compliance' },
+  { id: 'INSPECTIONS', label: 'Inspections' },
+  { id: 'HANDOVERS', label: 'Handovers' },
+  { id: 'INCIDENTS', label: 'Incidents' },
+  { id: 'ROUTINE_ACTIVITY', label: 'Routine activity' },
+  { id: 'ALERTS', label: 'Alerts' },
+];
+
+export interface ExportJob {
+  id: string;
+  reportType: ReportType;
+  format: 'PDF' | 'SPREADSHEET';
+  status: 'GENERATING' | 'READY' | 'FAILED';
+  progress: number;
+  createdAt: string;
+  createdBy: string;
+}
+
+export const exportJobs: ExportJob[] = [
+  { id: 'exp-1', reportType: 'ATTENDANCE', format: 'PDF', status: 'READY', progress: 100, createdAt: minsAgo(2900), createdBy: 'Funmi Bakare' },
+  { id: 'exp-2', reportType: 'INCIDENTS', format: 'SPREADSHEET', status: 'READY', progress: 100, createdAt: minsAgo(9500), createdBy: 'Funmi Bakare' },
+  { id: 'exp-3', reportType: 'PATROL_COMPLIANCE', format: 'PDF', status: 'FAILED', progress: 0, createdAt: minsAgo(60), createdBy: 'Kelechi Obi' },
+];
+
