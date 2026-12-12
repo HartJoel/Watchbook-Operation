@@ -1612,3 +1612,51 @@ export const exportJobs: ExportJob[] = [
   { id: 'exp-3', reportType: 'PATROL_COMPLIANCE', format: 'PDF', status: 'FAILED', progress: 0, createdAt: minsAgo(60), createdBy: 'Kelechi Obi' },
 ];
 
+export interface AuditLogEntry {
+  id: string;
+  time: string;
+  person: string;
+  action: string;
+  recordType: string;
+  recordLabel: string;
+  recordPath?: string;
+  before: Record<string, string>;
+  after: Record<string, string>;
+}
+
+export const auditLog: AuditLogEntry[] = [
+  {
+    id: 'audit-1',
+    time: minsAgo(700),
+    person: 'Funmi Bakare',
+    action: 'Corrected attendance',
+    recordType: 'Attendance',
+    recordLabel: 'Musa Abdullahi · Lekki Phase 1 Gate',
+    recordPath: '/employees/staff-musa?tab=attendance',
+    before: { 'Check-in time': '18:52' },
+    after: { 'Check-in time': '18:58' },
+  },
+  {
+    id: 'audit-2',
+    time: minsAgo(50_000),
+    person: 'Kelechi Obi',
+    action: 'Changed late grace',
+    recordType: 'Company settings',
+    recordLabel: 'Attendance rules',
+    recordPath: '/settings/company',
+    before: { 'Late grace': '10 min' },
+    after: { 'Late grace': '15 min' },
+  },
+  {
+    id: 'audit-3',
+    time: minsAgo(90_000),
+    person: 'Kelechi Obi',
+    action: 'Deactivated employee',
+    recordType: 'Employee',
+    recordLabel: 'Samuel Ojo · WB-0190',
+    recordPath: '/employees/staff-samuel',
+    before: { Status: 'Active' },
+    after: { Status: 'Inactive' },
+  },
+];
+

@@ -24,6 +24,7 @@ import { PlaceholderPage } from '../pages/placeholder-page';
 import { RosterPage } from '../pages/roster/roster-page';
 import { ReportsPage } from '../pages/reports/reports-page';
 import { RoutineReportsPage } from '../pages/routine-reports/routine-reports-page';
+import { AuditLogPage } from '../pages/settings/audit-log-page';
 import { CompanySettingsPage } from '../pages/settings/company-settings-page';
 import { SiteDetailPage } from '../pages/sites/site-detail-page';
 import { SiteFormPage } from '../pages/sites/site-form-page';
@@ -50,7 +51,8 @@ const placeholderRoutes = navGroups.flatMap((group) =>
         item.path !== '/patrols' &&
         item.path !== '/inspections' &&
         item.path !== '/handovers' &&
-        item.path !== '/reports',
+        item.path !== '/reports' &&
+        item.path !== '/settings/audit-log',
     )
     .map((item) => ({
       path: item.path.slice(1),
@@ -85,6 +87,7 @@ export const router = createBrowserRouter([
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },
       { path: 'settings/company', element: <CompanySettingsPage /> },
+      { path: 'settings/audit-log', element: <AuditLogPage /> },
       { path: 'clients', element: <ClientsListPage /> },
       { path: 'clients/:id', element: <ClientDetailPage /> },
       { path: 'employees', element: <EmployeesListPage /> },

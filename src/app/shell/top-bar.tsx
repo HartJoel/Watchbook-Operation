@@ -5,6 +5,7 @@ import { Avatar } from '../../components/avatar';
 import { useDismiss } from '../../lib/use-dismiss';
 import { company, unreadAlertsCount } from '../../lib/mock-data';
 import { useDemo } from '../theme/demo-context';
+import { NotificationsPanel } from './notifications-panel';
 
 export interface TopBarProps {
   onOpenCommandPalette: () => void;
@@ -15,6 +16,9 @@ export function TopBar({ onOpenCommandPalette }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   useDismiss(menuRef, () => setMenuOpen(false), menuOpen);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const notificationsRef = useRef<HTMLDivElement>(null);
+  useDismiss(notificationsRef, () => setNotificationsOpen(false), notificationsOpen);
   const isMac = typeof navigator !== 'undefined' && navigator.platform.toLowerCase().includes('mac');
 
   return (
@@ -32,18 +36,23 @@ export function TopBar({ onOpenCommandPalette }: TopBarProps) {
       </button>
 
       <div className="ml-auto flex items-center gap-3">
-        <Link
-          to="/alerts"
-          aria-label={`Alerts, ${unreadAlertsCount} unread`}
-          className="relative flex h-9 w-9 items-center justify-center rounded-card text-text-secondary hover:bg-surface-sunken hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <Bell size={18} aria-hidden="true" />
-          {unreadAlertsCount > 0 && (
-            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-tone-critical-solid px-1 font-mono text-[10px] font-semibold text-tone-critical-solid-text">
-              {unreadAlertsCount}
-            </span>
-          )}
-        </Link>
+        <div ref={notificationsRef} className="relative">
+          <button
+            type="button"
+            onClick={() => setNotificationsOpen((o) => !o)}
+            aria-expanded={notificationsOpen}
+            aria-label={`Notifications, ${unreadAlertsCount} unread`}
+            className="relative flex h-9 w-9 items-center justify-center rounded-card text-text-secondary hover:bg-surface-sunken hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <Bell size={18} aria-hidden="true" />
+            {unreadAlertsCount > 0 && (
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-tone-critical-solid px-1 font-mono text-[10px] font-semibold text-tone-critical-solid-text">
+                {unreadAlertsCount}
+              </span>
+            )}
+          </button>
+          {notificationsOpen && <NotificationsPanel onClose={() => setNotificationsOpen(false)} />}
+        </div>
 
         <div ref={menuRef} className="relative">
           <button
