@@ -1,6 +1,8 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { MyAccountPage } from '../pages/account/my-account-page';
 import { ActivateAccountPage } from '../pages/auth/activate-account-page';
+import { ClientDetailPage } from '../pages/clients/client-detail-page';
+import { ClientsListPage } from '../pages/clients/clients-list-page';
 import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
 import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
 import { ResetPasswordPage } from '../pages/auth/reset-password-page';
@@ -17,7 +19,7 @@ import { galleryNavItem, navGroups } from './shell/nav-items';
 
 const placeholderRoutes = navGroups.flatMap((group) =>
   group.items
-    .filter((item) => item.path !== '/settings/company' && item.path !== '/sites')
+    .filter((item) => item.path !== '/settings/company' && item.path !== '/sites' && item.path !== '/clients')
     .map((item) => ({
       path: item.path.slice(1),
       element: <PlaceholderPage title={item.label} group={group.label} />,
@@ -39,6 +41,8 @@ export const router = createBrowserRouter([
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },
       { path: 'settings/company', element: <CompanySettingsPage /> },
+      { path: 'clients', element: <ClientsListPage /> },
+      { path: 'clients/:id', element: <ClientDetailPage /> },
       { path: 'sites', element: <SitesListPage /> },
       { path: 'sites/new', element: <SiteFormPage /> },
       { path: 'sites/:id/edit', element: <SiteFormPage /> },

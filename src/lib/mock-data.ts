@@ -189,18 +189,97 @@ export const siteActivityLog: SiteActivityEntry[] = [
   { id: 'sa-5', siteId: 'site-lekki', time: minsAgo(610), person: 'Emeka Nwosu', change: 'Handed over to the night shift.', type: 'handover' },
 ];
 
+export type ClientType = 'CORPORATE' | 'RESIDENTIAL_ESTATE' | 'PRIVATE_INDIVIDUAL';
+
 export interface ClientRecord {
   id: string;
   name: string;
-  contact: string;
-  siteCount: number;
+  type: ClientType;
+  address: string;
+  contactName: string;
+  phone: string;
+  email: string;
+  notes: string;
+  status: 'ACTIVE' | 'INACTIVE';
 }
 
 export const clients: ClientRecord[] = [
-  { id: 'cli-admiralty', name: 'Admiralty Holdings', contact: 'Mrs Adaeze Nnamdi', siteCount: 2 },
-  { id: 'cli-bluewater', name: 'Bluewater Properties', contact: 'Property desk', siteCount: 1 },
-  { id: 'cli-keystone', name: 'Keystone Logistics', contact: 'Warehouse ops', siteCount: 1 },
-  { id: 'cli-lawal', name: 'Mr Femi Lawal', contact: 'Femi Lawal', siteCount: 1 },
+  {
+    id: 'cli-admiralty',
+    name: 'Admiralty Holdings',
+    type: 'CORPORATE',
+    address: '48 Adeola Odeku Street, Victoria Island, Lagos',
+    contactName: 'Mrs Adaeze Nnamdi',
+    phone: '+234 803 555 0122',
+    email: 'adaeze.nnamdi@admiraltyholdings.ng',
+    notes: 'Prefers a weekly summary by email in addition to the monthly report.',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'cli-bluewater',
+    name: 'Bluewater Properties',
+    type: 'CORPORATE',
+    address: '8 Marina Road, Lagos Island, Lagos',
+    contactName: 'Property desk',
+    phone: '+234 802 555 0147',
+    email: 'facilities@bluewaterproperties.ng',
+    notes: '',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'cli-keystone',
+    name: 'Keystone Logistics',
+    type: 'CORPORATE',
+    address: '21 Wharf Road, Apapa, Lagos',
+    contactName: 'Warehouse ops',
+    phone: '+234 807 555 0190',
+    email: 'ops@keystonelogistics.ng',
+    notes: 'Gate must weigh every outgoing truck; see site post instructions.',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'cli-lawal',
+    name: 'Mr Femi Lawal',
+    type: 'PRIVATE_INDIVIDUAL',
+    address: '15 Bourdillon Crescent, Ikoyi, Lagos',
+    contactName: 'Femi Lawal',
+    phone: '+234 806 555 0111',
+    email: 'femi.lawal@gmail.com',
+    notes: 'Site is currently inactive while the family is abroad.',
+    status: 'INACTIVE',
+  },
+];
+
+export interface PortalUserRecord {
+  id: string;
+  clientId: string;
+  name: string;
+  email: string;
+  siteIds: string[];
+  lastSignIn: string | null;
+  status: 'ACTIVE' | 'REVOKED';
+}
+
+export const clientPortalUsers: PortalUserRecord[] = [
+  { id: 'pu-1', clientId: 'cli-admiralty', name: 'Adaeze Nnamdi', email: 'adaeze.nnamdi@admiraltyholdings.ng', siteIds: ['site-lekki', 'site-admiralty'], lastSignIn: minsAgo(260), status: 'ACTIVE' },
+  { id: 'pu-2', clientId: 'cli-admiralty', name: 'Chukwuemeka Nnamdi', email: 'emeka.nnamdi@admiraltyholdings.ng', siteIds: ['site-lekki'], lastSignIn: minsAgo(4300), status: 'ACTIVE' },
+  { id: 'pu-3', clientId: 'cli-bluewater', name: 'Property desk', email: 'facilities@bluewaterproperties.ng', siteIds: ['site-bluewater'], lastSignIn: null, status: 'ACTIVE' },
+  { id: 'pu-4', clientId: 'cli-keystone', name: 'Warehouse ops', email: 'ops@keystonelogistics.ng', siteIds: ['site-apapa'], lastSignIn: minsAgo(1500), status: 'REVOKED' },
+];
+
+export interface PublishedReportRecord {
+  id: string;
+  clientId: string;
+  period: string;
+  type: string;
+  publishedBy: string;
+  date: string;
+}
+
+export const clientPublishedReports: PublishedReportRecord[] = [
+  { id: 'pr-1', clientId: 'cli-admiralty', period: 'Nov 2026', type: 'Monthly summary', publishedBy: 'Funmi Bakare', date: minsAgo(2900) },
+  { id: 'pr-2', clientId: 'cli-admiralty', period: 'Week 47', type: 'Weekly summary', publishedBy: 'Funmi Bakare', date: minsAgo(9500) },
+  { id: 'pr-3', clientId: 'cli-bluewater', period: 'Nov 2026', type: 'Monthly summary', publishedBy: 'Funmi Bakare', date: minsAgo(2900) },
 ];
 
 export interface EmployeeRecord {
