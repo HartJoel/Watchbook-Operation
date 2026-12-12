@@ -1462,3 +1462,81 @@ export const inspectionRecords: InspectionRecord[] = [
   },
 ];
 
+export interface HandoverItem {
+  id: string;
+  label: string;
+  missing: boolean;
+}
+
+export interface HandoverReviewEntry {
+  id: string;
+  time: string;
+  person: string;
+  change: string;
+}
+
+export interface HandoverRecord {
+  id: string;
+  date: string;
+  siteId: string;
+  outgoingStaffId: string;
+  incomingStaffId: string;
+  status: 'PENDING' | 'OUTGOING_SUBMITTED' | 'AWAITING_ACKNOWLEDGEMENT' | 'COMPLETED' | 'DISPUTED' | 'ESCALATED' | 'CANCELLED';
+  securityStatus: 'SECURE' | 'CONCERNS' | 'BREACHED';
+  reviewed: boolean;
+  outgoingNotes: string;
+  items: HandoverItem[];
+  outgoingPhotos: InspectionPhoto[];
+  incomingResponse: 'ACCEPTED' | 'ISSUES' | null;
+  incomingText: string;
+  incomingTime: string | null;
+  escalationInfo: string | null;
+  reviewHistory: HandoverReviewEntry[];
+}
+
+export const handovers: HandoverRecord[] = [
+  {
+    id: 'ho-1',
+    date: isoDate(todayDate),
+    siteId: 'site-lekki',
+    outgoingStaffId: 'staff-emeka',
+    incomingStaffId: 'staff-chinedu',
+    status: 'COMPLETED',
+    securityStatus: 'SECURE',
+    reviewed: true,
+    outgoingNotes: 'Quiet day shift. Two deliveries logged, both expected. Generator fuel topped up.',
+    items: [
+      { id: 'it-1', label: 'Gate keys', missing: false },
+      { id: 'it-2', label: 'Patrol tablet', missing: false },
+      { id: 'it-3', label: 'Visitor log book', missing: false },
+    ],
+    outgoingPhotos: [{ id: 'ho-1-p1', time: minsAgo(790), who: 'Emeka Nwosu' }],
+    incomingResponse: 'ACCEPTED',
+    incomingText: 'All items received, nothing outstanding.',
+    incomingTime: minsAgo(785),
+    escalationInfo: null,
+    reviewHistory: [{ id: 'ho-1-h1', time: minsAgo(780), person: 'Funmi Bakare', change: 'Reviewed and closed.' }],
+  },
+  {
+    id: 'ho-2',
+    date: isoDate(new Date(todayDate.getTime() - 86_400_000)),
+    siteId: 'site-bluewater',
+    outgoingStaffId: 'staff-tunde',
+    incomingStaffId: 'staff-samuel',
+    status: 'ESCALATED',
+    securityStatus: 'BREACHED',
+    reviewed: false,
+    outgoingNotes: 'Diesel missing from the generator tank, padlock cut. Reported as incident INC-2026-0409.',
+    items: [
+      { id: 'it-4', label: 'Gate keys', missing: false },
+      { id: 'it-5', label: 'Generator room key', missing: true },
+    ],
+    outgoingPhotos: [{ id: 'ho-2-p1', time: minsAgo(4400), who: 'Tunde Adeyemi' }],
+    incomingResponse: null,
+    incomingText: '',
+    incomingTime: null,
+    escalationInfo: 'Relief not here · escalated 06:20',
+    reviewHistory: [{ id: 'ho-2-h1', time: minsAgo(4200), person: 'System', change: 'Escalated: no incoming guard confirmed within the grace period.' }],
+  },
+];
+
