@@ -8,6 +8,7 @@ import { ClientsListPage } from '../pages/clients/clients-list-page';
 import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
 import { DashboardPage } from '../pages/dashboard/dashboard-page';
 import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
+import { RegisterCompanyPage } from '../pages/auth/register-company-page';
 import { ResetPasswordPage } from '../pages/auth/reset-password-page';
 import { SignInPage } from '../pages/auth/sign-in-page';
 import { DeploymentsListPage } from '../pages/deployments/deployments-list-page';
@@ -26,6 +27,7 @@ import { ReportsPage } from '../pages/reports/reports-page';
 import { RoutineReportsPage } from '../pages/routine-reports/routine-reports-page';
 import { AuditLogPage } from '../pages/settings/audit-log-page';
 import { CompanySettingsPage } from '../pages/settings/company-settings-page';
+import { SetupChecklistPage } from '../pages/setup/setup-checklist-page';
 import { SiteDetailPage } from '../pages/sites/site-detail-page';
 import { SiteFormPage } from '../pages/sites/site-form-page';
 import { SitesListPage } from '../pages/sites/sites-list-page';
@@ -66,6 +68,7 @@ export const router = createBrowserRouter([
   { path: '/reset-password', element: <ResetPasswordPage /> },
   { path: '/activate-account', element: <ActivateAccountPage /> },
   { path: '/choose-company', element: <ChooseCompanyPage /> },
+  { path: '/register-company', element: <RegisterCompanyPage /> },
   {
     path: '/',
     element: <AppShell />,
@@ -83,6 +86,7 @@ export const router = createBrowserRouter([
       { path: 'incidents/:id', element: <IncidentCasePage /> },
       { path: 'routine-reports', element: <RoutineReportsPage /> },
       { path: 'reports', element: <ReportsPage /> },
+      { path: 'setup', element: <SetupChecklistPage /> },
       ...placeholderRoutes,
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },

@@ -69,6 +69,13 @@ export function SignInPage() {
         <Button type="submit" loading={loading} className="w-full">
           Sign in
         </Button>
+
+        <p className="text-center text-body-sm text-text-secondary">
+          New to Watchbook?{' '}
+          <Link to="/register-company" className="text-link hover:underline">
+            Register your company
+          </Link>
+        </p>
       </form>
     </AuthLayout>
   );
