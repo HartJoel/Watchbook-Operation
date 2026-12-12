@@ -6,6 +6,7 @@ import { AttendancePage } from '../pages/attendance/attendance-page';
 import { ClientDetailPage } from '../pages/clients/client-detail-page';
 import { ClientsListPage } from '../pages/clients/clients-list-page';
 import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
+import { DashboardPage } from '../pages/dashboard/dashboard-page';
 import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
 import { ResetPasswordPage } from '../pages/auth/reset-password-page';
 import { SignInPage } from '../pages/auth/sign-in-page';
@@ -67,6 +68,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/live-board" replace /> },
       { path: 'live-board', element: <LiveBoardPage /> },
+      { path: 'dashboard', element: <DashboardPage /> },
       { path: 'alerts', element: <AlertsPage /> },
       { path: 'attendance', element: <AttendancePage /> },
       { path: 'roster', element: <RosterPage /> },

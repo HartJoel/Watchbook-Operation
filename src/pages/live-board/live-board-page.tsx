@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { KpiTile } from '../../components/kpi-tile';
 import { SiteCard } from '../../components/site-card';
 import { sites } from '../../lib/mock-data';
@@ -27,7 +27,12 @@ export function LiveBoardPage() {
     <div>
       <div className="mb-4 flex items-baseline justify-between">
         <h1 className="text-title-1 font-semibold text-text">Live board</h1>
-        <p className="text-caption text-text-tertiary">{formatUpdatedAt(lastUpdated)} &middot; refreshes every 30 s</p>
+        <div className="flex items-center gap-3">
+          <Link to="/dashboard" className="text-body-sm text-link hover:underline">
+            Management dashboard
+          </Link>
+          <p className="text-caption text-text-tertiary">{formatUpdatedAt(lastUpdated)} &middot; refreshes every 30 s</p>
+        </div>
       </div>
 
       <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-5">

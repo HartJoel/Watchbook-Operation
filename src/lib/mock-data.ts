@@ -1540,3 +1540,47 @@ export const handovers: HandoverRecord[] = [
   },
 ];
 
+export const dashboardKpis = {
+  attendanceRate: { value: 96.4, changePts: 1.2, good: true },
+  punctuality: { value: 91, changePts: -1.5, good: false },
+  patrolCompliance: { value: 88, changePts: 3, good: true },
+  inspectionsOnTime: { value: 75, changePts: -4, good: false },
+  incidentsCount: { value: 14, changePts: 2, good: false },
+};
+
+export const attendanceRateByWeek = [
+  { label: 'W41', value: 93 },
+  { label: 'W42', value: 94.5 },
+  { label: 'W43', value: 92 },
+  { label: 'W44', value: 95 },
+  { label: 'W45', value: 96 },
+  { label: 'W46', value: 95.5 },
+  { label: 'W47', value: 96.4 },
+];
+
+export const patrolComplianceBySite = [
+  { label: 'Lekki Phase 1 Gate', value: 94 },
+  { label: 'Admiralty Court Estate', value: 97 },
+  { label: 'Bluewater Towers', value: 61 },
+  { label: 'Apapa Warehouse', value: 89 },
+  { label: 'Ikoyi Crescent Residence', value: 100 },
+];
+
+export const incidentsByCategory = [
+  { label: 'Theft', value: 4 },
+  { label: 'Suspicious activity', value: 5 },
+  { label: 'Trespassing', value: 2 },
+  { label: 'Access breach', value: 2 },
+  { label: 'Other', value: 1 },
+];
+
+export const lateCheckInsByDayOfWeek = [
+  { label: 'Mon', value: 3 },
+  { label: 'Tue', value: 1 },
+  { label: 'Wed', value: 4 },
+  { label: 'Thu', value: 2 },
+  { label: 'Fri', value: 5 },
+  { label: 'Sat', value: 2 },
+  { label: 'Sun', value: 1 },
+];
+
