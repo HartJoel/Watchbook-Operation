@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { MyAccountPage } from '../pages/account/my-account-page';
 import { ActivateAccountPage } from '../pages/auth/activate-account-page';
 import { AlertsPage } from '../pages/alerts/alerts-page';
+import { AttendancePage } from '../pages/attendance/attendance-page';
 import { ClientDetailPage } from '../pages/clients/client-detail-page';
 import { ClientsListPage } from '../pages/clients/clients-list-page';
 import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
@@ -32,7 +33,8 @@ const placeholderRoutes = navGroups.flatMap((group) =>
         item.path !== '/employees' &&
         item.path !== '/deployments' &&
         item.path !== '/alerts' &&
-        item.path !== '/live-board',
+        item.path !== '/live-board' &&
+        item.path !== '/attendance',
     )
     .map((item) => ({
       path: item.path.slice(1),
@@ -53,6 +55,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/live-board" replace /> },
       { path: 'live-board', element: <LiveBoardPage /> },
       { path: 'alerts', element: <AlertsPage /> },
+      { path: 'attendance', element: <AttendancePage /> },
       ...placeholderRoutes,
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },

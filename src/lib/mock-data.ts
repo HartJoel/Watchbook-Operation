@@ -828,22 +828,120 @@ export const staffMembers: StaffRecord[] = [
   },
 ];
 
+export interface CorrectionEntry {
+  id: string;
+  time: string;
+  person: string;
+  change: string;
+}
+
 export interface AttendanceRecord {
   id: string;
   staffId: string;
+  site: string;
+  shift: 'Day' | 'Night';
   checkIn: string;
   checkOut: string | null;
   arrivalStatus: 'ON_TIME' | 'LATE' | 'EARLY';
   geofenceResult: 'INSIDE' | 'OUTSIDE' | 'UNKNOWN';
+  accuracyMeters: number;
+  device: string;
+  timeReceived: string;
+  corrected: boolean;
+  corrections: CorrectionEntry[];
 }
 
 export const attendanceRecords: AttendanceRecord[] = [
-  { id: 'att-1', staffId: 'staff-chinedu', checkIn: minsAgo(4), checkOut: null, arrivalStatus: 'ON_TIME', geofenceResult: 'INSIDE' },
-  { id: 'att-2', staffId: 'staff-chinedu', checkIn: minsAgo(1450), checkOut: minsAgo(730), arrivalStatus: 'ON_TIME', geofenceResult: 'INSIDE' },
-  { id: 'att-3', staffId: 'staff-chinedu', checkIn: minsAgo(2890), checkOut: minsAgo(2170), arrivalStatus: 'LATE', geofenceResult: 'INSIDE' },
-  { id: 'att-4', staffId: 'staff-musa', checkIn: minsAgo(12), checkOut: null, arrivalStatus: 'LATE', geofenceResult: 'INSIDE' },
-  { id: 'att-5', staffId: 'staff-musa', checkIn: minsAgo(1460), checkOut: minsAgo(740), arrivalStatus: 'LATE', geofenceResult: 'INSIDE' },
-  { id: 'att-6', staffId: 'staff-ibrahim', checkIn: minsAgo(18), checkOut: null, arrivalStatus: 'ON_TIME', geofenceResult: 'OUTSIDE' },
+  {
+    id: 'att-1',
+    staffId: 'staff-chinedu',
+    site: 'Lekki Phase 1 Gate',
+    shift: 'Night',
+    checkIn: minsAgo(4),
+    checkOut: null,
+    arrivalStatus: 'ON_TIME',
+    geofenceResult: 'INSIDE',
+    accuracyMeters: 10,
+    device: 'Tecno Spark 10, Android 13',
+    timeReceived: minsAgo(4),
+    corrected: false,
+    corrections: [],
+  },
+  {
+    id: 'att-2',
+    staffId: 'staff-chinedu',
+    site: 'Lekki Phase 1 Gate',
+    shift: 'Night',
+    checkIn: minsAgo(1450),
+    checkOut: minsAgo(730),
+    arrivalStatus: 'ON_TIME',
+    geofenceResult: 'INSIDE',
+    accuracyMeters: 9,
+    device: 'Tecno Spark 10, Android 13',
+    timeReceived: minsAgo(1449),
+    corrected: false,
+    corrections: [],
+  },
+  {
+    id: 'att-3',
+    staffId: 'staff-chinedu',
+    site: 'Lekki Phase 1 Gate',
+    shift: 'Night',
+    checkIn: minsAgo(2890),
+    checkOut: minsAgo(2170),
+    arrivalStatus: 'LATE',
+    geofenceResult: 'INSIDE',
+    accuracyMeters: 11,
+    device: 'Tecno Spark 10, Android 13',
+    timeReceived: minsAgo(2889),
+    corrected: false,
+    corrections: [],
+  },
+  {
+    id: 'att-4',
+    staffId: 'staff-musa',
+    site: 'Lekki Phase 1 Gate',
+    shift: 'Night',
+    checkIn: minsAgo(12),
+    checkOut: null,
+    arrivalStatus: 'LATE',
+    geofenceResult: 'INSIDE',
+    accuracyMeters: 14,
+    device: 'Samsung Galaxy A14, Android 14',
+    timeReceived: minsAgo(11),
+    corrected: false,
+    corrections: [],
+  },
+  {
+    id: 'att-5',
+    staffId: 'staff-musa',
+    site: 'Lekki Phase 1 Gate',
+    shift: 'Night',
+    checkIn: minsAgo(1460),
+    checkOut: minsAgo(740),
+    arrivalStatus: 'LATE',
+    geofenceResult: 'INSIDE',
+    accuracyMeters: 13,
+    device: 'Samsung Galaxy A14, Android 14',
+    timeReceived: minsAgo(1458),
+    corrected: true,
+    corrections: [{ id: 'att-5-c1', time: minsAgo(700), person: 'Funmi Bakare', change: 'Corrected check-in time from 18:52 to 18:58. Reason: clock on the kiosk device was wrong.' }],
+  },
+  {
+    id: 'att-6',
+    staffId: 'staff-ibrahim',
+    site: 'Apapa Warehouse',
+    shift: 'Night',
+    checkIn: minsAgo(18),
+    checkOut: null,
+    arrivalStatus: 'ON_TIME',
+    geofenceResult: 'OUTSIDE',
+    accuracyMeters: 42,
+    device: 'Tecno Spark 10, Android 13',
+    timeReceived: minsAgo(17),
+    corrected: false,
+    corrections: [],
+  },
 ];
 
 export interface DeploymentRecord {
