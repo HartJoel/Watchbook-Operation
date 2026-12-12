@@ -342,18 +342,95 @@ export const incidents: IncidentRecord[] = [
   { id: 'inc-0409', code: 'INC-2026-0409', title: 'Theft', severity: 'CRITICAL', status: 'UNDER_INVESTIGATION', site: 'Bluewater Towers', time: minsAgo(260), visibleToClient: false },
 ];
 
+export interface AlertHistoryEntry {
+  id: string;
+  time: string;
+  person: string;
+  change: string;
+}
+
 export interface AlertRecord {
   id: string;
   title: string;
+  type: string;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
   site: string;
+  person?: string;
   status: 'OPEN' | 'ACKNOWLEDGED' | 'RESOLVED' | 'AUTO_RESOLVED';
   time: string;
+  owner: string;
+  description: string;
+  relatedRecordLabel?: string;
+  relatedRecordPath?: string;
+  history: AlertHistoryEntry[];
 }
 
 export const alerts: AlertRecord[] = [
-  { id: 'alt-1', title: 'No-show: Tunde Adeyemi', site: 'Bluewater Towers', status: 'OPEN', time: minsAgo(140) },
-  { id: 'alt-2', title: 'Outside site area: Ibrahim Sule', site: 'Apapa Warehouse', status: 'OPEN', time: minsAgo(18) },
-  { id: 'alt-3', title: 'Patrol behind schedule', site: 'Bluewater Towers', status: 'ACKNOWLEDGED', time: minsAgo(45) },
+  {
+    id: 'alt-1',
+    title: 'No-show: Tunde Adeyemi',
+    type: 'No-show',
+    severity: 'CRITICAL',
+    site: 'Bluewater Towers',
+    person: 'Tunde Adeyemi',
+    status: 'OPEN',
+    time: minsAgo(140),
+    owner: 'Funmi Bakare',
+    description: 'Tunde Adeyemi did not check in for the 19:00 shift at Bluewater Towers.',
+    relatedRecordLabel: 'Open attendance record',
+    relatedRecordPath: '/employees/staff-tunde?tab=attendance',
+    history: [{ id: 'alt-1-h1', time: minsAgo(140), person: 'System', change: 'Alert raised: no check-in within the grace period.' }],
+  },
+  {
+    id: 'alt-2',
+    title: 'Outside site area: Ibrahim Sule',
+    type: 'Outside site area',
+    severity: 'HIGH',
+    site: 'Apapa Warehouse',
+    person: 'Ibrahim Sule',
+    status: 'OPEN',
+    time: minsAgo(18),
+    owner: 'Funmi Bakare',
+    description: "Ibrahim Sule's check-in was outside the site's radius.",
+    relatedRecordLabel: 'Open attendance record',
+    relatedRecordPath: '/attendance?open=att-6',
+    history: [{ id: 'alt-2-h1', time: minsAgo(18), person: 'System', change: 'Alert raised: check-in location outside the site area.' }],
+  },
+  {
+    id: 'alt-3',
+    title: 'Patrol behind schedule',
+    type: 'Patrol behind schedule',
+    severity: 'MEDIUM',
+    site: 'Bluewater Towers',
+    status: 'ACKNOWLEDGED',
+    time: minsAgo(45),
+    owner: 'Kelechi Obi',
+    description: 'The scheduled round at Bluewater Towers is more than 30 minutes behind.',
+    relatedRecordLabel: 'Open site activity',
+    relatedRecordPath: '/sites/site-bluewater?tab=activity',
+    history: [
+      { id: 'alt-3-h1', time: minsAgo(45), person: 'System', change: 'Alert raised: round overdue.' },
+      { id: 'alt-3-h2', time: minsAgo(30), person: 'Kelechi Obi', change: 'Acknowledged the alert.' },
+    ],
+  },
+  {
+    id: 'alt-4',
+    title: 'Late check-in: Musa Abdullahi',
+    type: 'Late check-in',
+    severity: 'LOW',
+    site: 'Lekki Phase 1 Gate',
+    person: 'Musa Abdullahi',
+    status: 'RESOLVED',
+    time: minsAgo(12),
+    owner: 'Funmi Bakare',
+    description: 'Musa Abdullahi checked in 12 minutes after shift start.',
+    relatedRecordLabel: 'Open attendance record',
+    relatedRecordPath: '/employees/staff-musa?tab=attendance',
+    history: [
+      { id: 'alt-4-h1', time: minsAgo(12), person: 'System', change: 'Alert raised: late check-in.' },
+      { id: 'alt-4-h2', time: minsAgo(10), person: 'Funmi Bakare', change: 'Resolved: action taken. Spoke with the guard about the late arrival.' },
+    ],
+  },
 ];
 
 export const unreadAlertsCount = alerts.filter((a) => a.status === 'OPEN').length;

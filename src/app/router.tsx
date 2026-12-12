@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { MyAccountPage } from '../pages/account/my-account-page';
 import { ActivateAccountPage } from '../pages/auth/activate-account-page';
+import { AlertsPage } from '../pages/alerts/alerts-page';
 import { ClientDetailPage } from '../pages/clients/client-detail-page';
 import { ClientsListPage } from '../pages/clients/clients-list-page';
 import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
@@ -22,7 +23,15 @@ import { galleryNavItem, navGroups } from './shell/nav-items';
 
 const placeholderRoutes = navGroups.flatMap((group) =>
   group.items
-    .filter((item) => item.path !== '/settings/company' && item.path !== '/sites' && item.path !== '/clients' && item.path !== '/employees' && item.path !== '/deployments')
+    .filter(
+      (item) =>
+        item.path !== '/settings/company' &&
+        item.path !== '/sites' &&
+        item.path !== '/clients' &&
+        item.path !== '/employees' &&
+        item.path !== '/deployments' &&
+        item.path !== '/alerts',
+    )
     .map((item) => ({
       path: item.path.slice(1),
       element: <PlaceholderPage title={item.label} group={group.label} />,
@@ -40,6 +49,7 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     children: [
       { index: true, element: <Navigate to="/live-board" replace /> },
+      { path: 'alerts', element: <AlertsPage /> },
       ...placeholderRoutes,
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },
