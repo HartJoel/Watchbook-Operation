@@ -1318,3 +1318,147 @@ export const patrolRuns: PatrolRunRecord[] = [
   },
 ];
 
+export type InspectionQuestionType = 'YES_NO' | 'PASS_FAIL_NA' | 'RATING_1_5' | 'NUMBER' | 'TEXT' | 'PHOTO';
+
+export interface InspectionQuestion {
+  id: string;
+  text: string;
+  type: InspectionQuestionType;
+  required: boolean;
+  failCreatesFinding: boolean;
+}
+
+export interface InspectionTemplateRecord {
+  id: string;
+  name: string;
+  version: number;
+  questions: InspectionQuestion[];
+  scheduleCount: number;
+}
+
+export const inspectionTemplates: InspectionTemplateRecord[] = [
+  {
+    id: 'tpl-site-security',
+    name: 'Site security check',
+    version: 2,
+    scheduleCount: 2,
+    questions: [
+      { id: 'q-1', text: 'Is the perimeter fence intact?', type: 'YES_NO', required: true, failCreatesFinding: true },
+      { id: 'q-2', text: 'Gatehouse condition', type: 'PASS_FAIL_NA', required: true, failCreatesFinding: true },
+      { id: 'q-3', text: 'Rate the guard’s uniform and presentation', type: 'RATING_1_5', required: true, failCreatesFinding: false },
+      { id: 'q-4', text: 'Number of visitor log entries today', type: 'NUMBER', required: false, failCreatesFinding: false },
+      { id: 'q-5', text: 'Photo of the checkpoint log book', type: 'PHOTO', required: true, failCreatesFinding: false },
+      { id: 'q-6', text: 'Any other observations', type: 'TEXT', required: false, failCreatesFinding: false },
+    ],
+  },
+  {
+    id: 'tpl-fire-safety',
+    name: 'Fire safety walk-through',
+    version: 1,
+    scheduleCount: 1,
+    questions: [
+      { id: 'q-7', text: 'Are fire extinguishers in place and charged?', type: 'YES_NO', required: true, failCreatesFinding: true },
+      { id: 'q-8', text: 'Fire exits clear of obstruction', type: 'PASS_FAIL_NA', required: true, failCreatesFinding: true },
+      { id: 'q-9', text: 'Photo of the fire register', type: 'PHOTO', required: false, failCreatesFinding: false },
+    ],
+  },
+];
+
+export interface InspectionScheduleRecord {
+  id: string;
+  templateId: string;
+  siteId: string;
+  inspectorStaffId: string;
+  frequency: 'WEEKLY' | 'MONTHLY' | 'CUSTOM';
+  startDate: string;
+  dueTime: string;
+  nextDue: string;
+  status: 'SCHEDULED' | 'OVERDUE' | 'MISSED' | 'CANCELLED' | 'COMPLETED';
+}
+
+export const inspectionSchedules: InspectionScheduleRecord[] = [
+  { id: 'sched-1', templateId: 'tpl-site-security', siteId: 'site-lekki', inspectorStaffId: 'staff-grace', frequency: 'WEEKLY', startDate: '2026-01-05', dueTime: '10:00', nextDue: isoDate(new Date(todayDate.getTime() + 2 * 86_400_000)), status: 'SCHEDULED' },
+  { id: 'sched-2', templateId: 'tpl-site-security', siteId: 'site-apapa', inspectorStaffId: 'staff-aliyu', frequency: 'MONTHLY', startDate: '2026-01-10', dueTime: '09:00', nextDue: isoDate(new Date(todayDate.getTime() - 86_400_000)), status: 'OVERDUE' },
+  { id: 'sched-3', templateId: 'tpl-fire-safety', siteId: 'site-lekki', inspectorStaffId: 'staff-grace', frequency: 'CUSTOM', startDate: '2026-02-01', dueTime: '14:00', nextDue: isoDate(new Date(todayDate.getTime() + 10 * 86_400_000)), status: 'SCHEDULED' },
+];
+
+export interface InspectionFinding {
+  id: string;
+  questionText: string;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  note: string;
+}
+
+export interface InspectionAnswer {
+  questionId: string;
+  questionText: string;
+  type: InspectionQuestionType;
+  value: string;
+}
+
+export interface InspectionPhoto {
+  id: string;
+  time: string;
+  who: string;
+}
+
+export interface InspectionReview {
+  outcome: 'ACKNOWLEDGED' | 'FOLLOW_UP_REQUIRED';
+  note: string;
+  followUpDue?: string;
+}
+
+export interface InspectionRecord {
+  id: string;
+  scheduleId: string | null;
+  templateId: string;
+  siteId: string;
+  inspectorStaffId: string;
+  date: string;
+  score: number;
+  answers: InspectionAnswer[];
+  findings: InspectionFinding[];
+  photos: InspectionPhoto[];
+  status: 'SUBMITTED' | 'IN_PROGRESS' | 'REVIEWED';
+  review: InspectionReview | null;
+}
+
+export const inspectionRecords: InspectionRecord[] = [
+  {
+    id: 'insp-1',
+    scheduleId: 'sched-1',
+    templateId: 'tpl-site-security',
+    siteId: 'site-lekki',
+    inspectorStaffId: 'staff-grace',
+    date: minsAgo(2000),
+    score: 83,
+    answers: [
+      { questionId: 'q-1', questionText: 'Is the perimeter fence intact?', type: 'YES_NO', value: 'Yes' },
+      { questionId: 'q-2', questionText: 'Gatehouse condition', type: 'PASS_FAIL_NA', value: 'Fail' },
+      { questionId: 'q-3', questionText: 'Rate the guard’s uniform and presentation', type: 'RATING_1_5', value: '4' },
+      { questionId: 'q-5', questionText: 'Photo of the checkpoint log book', type: 'PHOTO', value: 'Attached' },
+    ],
+    findings: [{ id: 'find-1', questionText: 'Gatehouse condition', severity: 'MEDIUM', note: 'Gatehouse door lock is loose and needs tightening.' }],
+    photos: [{ id: 'insp-1-p1', time: minsAgo(2000), who: 'Grace Okonkwo' }],
+    status: 'REVIEWED',
+    review: { outcome: 'FOLLOW_UP_REQUIRED', note: 'Facilities to fix the gatehouse lock.', followUpDue: isoDate(new Date(todayDate.getTime() + 5 * 86_400_000)) },
+  },
+  {
+    id: 'insp-2',
+    scheduleId: null,
+    templateId: 'tpl-site-security',
+    siteId: 'site-apapa',
+    inspectorStaffId: 'staff-aliyu',
+    date: minsAgo(400),
+    score: 100,
+    answers: [
+      { questionId: 'q-1', questionText: 'Is the perimeter fence intact?', type: 'YES_NO', value: 'Yes' },
+      { questionId: 'q-2', questionText: 'Gatehouse condition', type: 'PASS_FAIL_NA', value: 'Pass' },
+    ],
+    findings: [],
+    photos: [],
+    status: 'SUBMITTED',
+    review: null,
+  },
+];
+
