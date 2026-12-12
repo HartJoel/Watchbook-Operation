@@ -8,6 +8,7 @@ import { Tabs } from '../../components/tabs';
 import { sites } from '../../lib/mock-data';
 import { SysErrorPage } from '../sys/sys-error-page';
 import { SiteActivityTab } from './site-activity-tab';
+import { SiteCheckpointsTab } from './site-checkpoints-tab';
 import { SiteOverviewTab } from './site-overview-tab';
 import { SiteSettingsTab } from './site-settings-tab';
 
@@ -45,7 +46,11 @@ export function SiteDetailPage() {
         items={[
           { value: 'overview', label: 'Overview', content: <SiteOverviewTab site={site} /> },
           { value: 'activity', label: 'Activity', content: <SiteActivityTab siteId={site.id} /> },
-          { value: 'checkpoints', label: 'Checkpoints', content: placeholder('Checkpoints') },
+          {
+            value: 'checkpoints',
+            label: 'Checkpoints',
+            content: <SiteCheckpointsTab siteId={site.id} siteName={site.name} siteCode={site.id.replace('site-', '').slice(0, 3).toUpperCase()} />,
+          },
           { value: 'patrol-routes', label: 'Patrol routes', content: placeholder('Patrol routes') },
           { value: 'deployments', label: 'Deployments', content: placeholder('Deployments') },
           { value: 'shifts', label: 'Shifts', content: placeholder('Shifts') },

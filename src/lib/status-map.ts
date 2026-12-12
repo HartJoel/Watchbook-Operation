@@ -16,7 +16,8 @@ export type StatusEnumName =
   | 'CompanyStatus'
   | 'SiteStatus'
   | 'ClientStatus'
-  | 'PortalUserStatus';
+  | 'PortalUserStatus'
+  | 'CheckpointStatus';
 
 type ToneBuckets = Partial<Record<Tone, readonly string[]>>;
 
@@ -104,6 +105,10 @@ const STATUS_MAPS: Record<StatusEnumName, ToneBuckets> = {
   PortalUserStatus: {
     ok: ['ACTIVE'],
     neutral: ['REVOKED'],
+  },
+  CheckpointStatus: {
+    ok: ['ACTIVE'],
+    neutral: ['INACTIVE'],
   },
 };
 

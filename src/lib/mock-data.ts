@@ -189,6 +189,26 @@ export const siteActivityLog: SiteActivityEntry[] = [
   { id: 'sa-5', siteId: 'site-lekki', time: minsAgo(610), person: 'Emeka Nwosu', change: 'Handed over to the night shift.', type: 'handover' },
 ];
 
+export interface CheckpointRecord {
+  id: string;
+  siteId: string;
+  name: string;
+  kind: 'SITE_ENTRY' | 'PATROL';
+  code: string;
+  status: 'ACTIVE' | 'INACTIVE';
+  lastScanned: string | null;
+}
+
+export const checkpoints: CheckpointRecord[] = [
+  { id: 'cp-lk-ent', siteId: 'site-lekki', name: 'Site entry', kind: 'SITE_ENTRY', code: 'LK1-ENT', status: 'ACTIVE', lastScanned: minsAgo(35) },
+  { id: 'cp-lk-01', siteId: 'site-lekki', name: 'Gatehouse', kind: 'PATROL', code: 'LK1-CP-01', status: 'ACTIVE', lastScanned: minsAgo(35) },
+  { id: 'cp-lk-02', siteId: 'site-lekki', name: 'Generator house', kind: 'PATROL', code: 'LK1-CP-02', status: 'ACTIVE', lastScanned: minsAgo(40) },
+  { id: 'cp-lk-03', siteId: 'site-lekki', name: 'Back fence', kind: 'PATROL', code: 'LK1-CP-03', status: 'ACTIVE', lastScanned: minsAgo(44) },
+  { id: 'cp-lk-04', siteId: 'site-lekki', name: 'Car park', kind: 'PATROL', code: 'LK1-CP-04', status: 'ACTIVE', lastScanned: null },
+  { id: 'cp-lk-05', siteId: 'site-lekki', name: 'Pump room', kind: 'PATROL', code: 'LK1-CP-05', status: 'ACTIVE', lastScanned: null },
+  { id: 'cp-lk-06', siteId: 'site-lekki', name: 'Side gate', kind: 'PATROL', code: 'LK1-CP-06', status: 'INACTIVE', lastScanned: minsAgo(2000) },
+];
+
 export type ClientType = 'CORPORATE' | 'RESIDENTIAL_ESTATE' | 'PRIVATE_INDIVIDUAL';
 
 export interface ClientRecord {

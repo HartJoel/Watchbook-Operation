@@ -24,7 +24,7 @@ export function AppShell() {
   }, []);
 
   return (
-    <div className="flex h-screen bg-bg">
+    <div className="flex h-screen bg-bg print:hidden">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar onOpenCommandPalette={() => setPaletteOpen(true)} />
