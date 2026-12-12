@@ -1,10 +1,20 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { ActivateAccountPage } from '../pages/auth/activate-account-page';
+import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
+import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
+import { ResetPasswordPage } from '../pages/auth/reset-password-page';
+import { SignInPage } from '../pages/auth/sign-in-page';
 import { GalleryPage } from '../pages/gallery-page';
 import { PlaceholderPage } from '../pages/placeholder-page';
 import { AppShell } from './shell/app-shell';
 import { galleryNavItem, navGroups } from './shell/nav-items';
 
 export const router = createBrowserRouter([
+  { path: '/sign-in', element: <SignInPage /> },
+  { path: '/forgot-password', element: <ForgotPasswordPage /> },
+  { path: '/reset-password', element: <ResetPasswordPage /> },
+  { path: '/activate-account', element: <ActivateAccountPage /> },
+  { path: '/choose-company', element: <ChooseCompanyPage /> },
   {
     path: '/',
     element: <AppShell />,

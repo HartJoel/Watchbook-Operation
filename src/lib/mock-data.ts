@@ -20,6 +20,19 @@ export const company = {
   siteRadiusMeters: 100,
 };
 
+export interface AuthCompany {
+  id: string;
+  name: string;
+  role: DemoRole;
+}
+
+/** Companies the signing-in person belongs to, for AUTH-06 Choose company. One login, several memberships. */
+export const authCompanies: AuthCompany[] = [
+  { id: 'co-ikenga', name: 'Ikenga Guard Services', role: 'Operations manager' },
+  { id: 'co-shield', name: 'Shield Partners Ltd', role: 'Supervisor' },
+  { id: 'co-safeguard', name: 'SafeGuard Nigeria', role: 'Company admin' },
+];
+
 export const demoUsers: Record<DemoRole, DemoUser> = {
   'Company admin': { id: 'u-kelechi', name: 'Kelechi Obi', role: 'Company admin', initials: 'KO' },
   'Operations manager': { id: 'u-funmi', name: 'Funmi Bakare', role: 'Operations manager', initials: 'FB' },
