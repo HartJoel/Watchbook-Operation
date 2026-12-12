@@ -326,20 +326,130 @@ export const employees: EmployeeRecord[] = [
   { id: 'emp-aliyu', staffNumber: 'WB-0012', name: 'Aliyu Bello', role: 'Supervisor', site: 'Apapa Warehouse', status: 'CHECKED_IN', shift: 'Day', lastSeen: minsAgo(30) },
 ];
 
+export type IncidentCategory = 'SUSPICIOUS_ACTIVITY' | 'THEFT' | 'TRESPASSING' | 'VANDALISM' | 'MEDICAL' | 'FIRE' | 'ACCESS_BREACH' | 'OTHER';
+
+export interface IncidentHistoryEntry {
+  id: string;
+  time: string;
+  person: string;
+  change: string;
+  internal?: boolean;
+}
+
+export interface IncidentEvidenceItem {
+  id: string;
+  photoUrl?: string;
+  time: string;
+  who: string;
+}
+
 export interface IncidentRecord {
   id: string;
   code: string;
   title: string;
+  category: IncidentCategory;
   severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
   status: 'SUBMITTED' | 'ACKNOWLEDGED' | 'UNDER_INVESTIGATION' | 'RESOLVED' | 'CLOSED';
   site: string;
+  client: string;
+  reportedBy: string;
+  owner: string | null;
   time: string;
   visibleToClient: boolean;
+  whatHappened: string;
+  witnesses: string[];
+  evidence: IncidentEvidenceItem[];
+  history: IncidentHistoryEntry[];
 }
 
 export const incidents: IncidentRecord[] = [
-  { id: 'inc-0418', code: 'INC-2026-0418', title: 'Suspicious activity', severity: 'HIGH', status: 'ACKNOWLEDGED', site: 'Lekki Phase 1 Gate', time: minsAgo(85), visibleToClient: true },
-  { id: 'inc-0409', code: 'INC-2026-0409', title: 'Theft', severity: 'CRITICAL', status: 'UNDER_INVESTIGATION', site: 'Bluewater Towers', time: minsAgo(260), visibleToClient: false },
+  {
+    id: 'inc-0418',
+    code: 'INC-2026-0418',
+    title: 'Suspicious activity',
+    category: 'SUSPICIOUS_ACTIVITY',
+    severity: 'HIGH',
+    status: 'ACKNOWLEDGED',
+    site: 'Lekki Phase 1 Gate',
+    client: 'Admiralty Holdings',
+    reportedBy: 'Musa Abdullahi',
+    owner: 'Funmi Bakare',
+    time: minsAgo(85),
+    visibleToClient: true,
+    whatHappened: 'A grey Toyota Hiace parked outside the back fence for over 20 minutes with its engine running. Two occupants were seen filming the compound before driving off when approached.',
+    witnesses: ['Chinedu Okafor'],
+    evidence: [
+      { id: 'ev-1', time: minsAgo(86), who: 'Musa Abdullahi' },
+      { id: 'ev-2', time: minsAgo(84), who: 'Musa Abdullahi' },
+    ],
+    history: [
+      { id: 'inc-0418-h1', time: minsAgo(85), person: 'Musa Abdullahi', change: 'Reported the incident from the back fence.' },
+      { id: 'inc-0418-h2', time: minsAgo(70), person: 'Funmi Bakare', change: 'Acknowledged the incident and assigned it for review.' },
+      { id: 'inc-0418-h3', time: minsAgo(40), person: 'Funmi Bakare', change: 'Called the client to flag the vehicle for their own CCTV review.', internal: true },
+    ],
+  },
+  {
+    id: 'inc-0409',
+    code: 'INC-2026-0409',
+    title: 'Theft',
+    category: 'THEFT',
+    severity: 'CRITICAL',
+    status: 'UNDER_INVESTIGATION',
+    site: 'Bluewater Towers',
+    client: 'Bluewater Properties',
+    reportedBy: 'Tunde Adeyemi',
+    owner: 'Kelechi Obi',
+    time: minsAgo(260),
+    visibleToClient: false,
+    whatHappened: 'Generator diesel was found missing from the storage tank at the start of shift. The padlock on the tank access hatch was cut.',
+    witnesses: [],
+    evidence: [{ id: 'ev-3', time: minsAgo(258), who: 'Tunde Adeyemi' }],
+    history: [
+      { id: 'inc-0409-h1', time: minsAgo(260), person: 'Tunde Adeyemi', change: 'Reported missing diesel and a cut padlock.' },
+      { id: 'inc-0409-h2', time: minsAgo(230), person: 'Kelechi Obi', change: 'Acknowledged and opened an investigation.' },
+      { id: 'inc-0409-h3', time: minsAgo(90), person: 'Kelechi Obi', change: 'Requested the building CCTV footage from the property manager.', internal: true },
+    ],
+  },
+  {
+    id: 'inc-0399',
+    code: 'INC-2026-0399',
+    title: 'Trespassing',
+    category: 'TRESPASSING',
+    severity: 'MEDIUM',
+    status: 'RESOLVED',
+    site: 'Apapa Warehouse',
+    client: 'Keystone Logistics',
+    reportedBy: 'Ibrahim Sule',
+    owner: 'Funmi Bakare',
+    time: minsAgo(10_000),
+    visibleToClient: true,
+    whatHappened: 'Two individuals were found inside the warehouse yard without authorisation. They claimed to be looking for scrap metal and left when asked.',
+    witnesses: ['Aliyu Bello'],
+    evidence: [],
+    history: [
+      { id: 'inc-0399-h1', time: minsAgo(10_000), person: 'Ibrahim Sule', change: 'Reported two trespassers in the yard.' },
+      { id: 'inc-0399-h2', time: minsAgo(9_800), person: 'Funmi Bakare', change: 'Acknowledged.' },
+      { id: 'inc-0399-h3', time: minsAgo(9_000), person: 'Funmi Bakare', change: 'Resolved: action taken. Perimeter gate latch repaired.' },
+    ],
+  },
+  {
+    id: 'inc-0390',
+    code: 'INC-2026-0390',
+    title: 'Access card not working',
+    category: 'ACCESS_BREACH',
+    severity: 'LOW',
+    status: 'SUBMITTED',
+    site: 'Admiralty Court Estate',
+    client: 'Admiralty Holdings',
+    reportedBy: 'Blessing Eze',
+    owner: null,
+    time: minsAgo(500),
+    visibleToClient: false,
+    whatHappened: "A resident's access card failed to open the pedestrian gate twice this evening. Manually let them through both times.",
+    witnesses: [],
+    evidence: [],
+    history: [{ id: 'inc-0390-h1', time: minsAgo(500), person: 'Blessing Eze', change: 'Reported a resident access card not working.' }],
+  },
 ];
 
 export interface AlertHistoryEntry {
@@ -484,7 +594,7 @@ export const commandPaletteIndex: CommandPaletteEntry[] = [
     .filter((e) => e.role === 'Guard')
     .map((e) => ({ id: e.id, kind: 'Guard' as const, label: e.name, sublabel: `${e.staffNumber} · ${e.site}`, path: '/employees' })),
   ...sites.map((s) => ({ id: s.id, kind: 'Site' as const, label: s.name, sublabel: s.client, path: `/sites/${s.id}` })),
-  ...incidents.map((i) => ({ id: i.id, kind: 'Incident' as const, label: i.title, sublabel: i.code, path: '/incidents' })),
+  ...incidents.map((i) => ({ id: i.id, kind: 'Incident' as const, label: i.title, sublabel: i.code, path: `/incidents/${i.id}` })),
 ];
 
 export interface SessionRecord {
@@ -1110,3 +1220,4 @@ export const rosterShifts: ShiftRecord[] = rosterPatterns.flatMap((pattern) =>
 );
 
 shifts.push(...rosterShifts);
+
