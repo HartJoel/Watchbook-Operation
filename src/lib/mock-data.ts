@@ -769,3 +769,69 @@ export const attendanceRecords: AttendanceRecord[] = [
   { id: 'att-6', staffId: 'staff-ibrahim', checkIn: minsAgo(18), checkOut: null, arrivalStatus: 'ON_TIME', geofenceResult: 'OUTSIDE' },
 ];
 
+export interface DeploymentRecord {
+  id: string;
+  staffId: string;
+  site: string;
+  type: 'PERMANENT' | 'TEMPORARY';
+  from: string;
+  to: string | null;
+  status: 'ACTIVE' | 'ENDED' | 'TRANSFERRED';
+}
+
+export const deployments: DeploymentRecord[] = [
+  { id: 'dep-1', staffId: 'staff-chinedu', site: 'Lekki Phase 1 Gate', type: 'PERMANENT', from: '2024-03-04', to: null, status: 'ACTIVE' },
+  { id: 'dep-2', staffId: 'staff-musa', site: 'Lekki Phase 1 Gate', type: 'PERMANENT', from: '2024-06-01', to: null, status: 'ACTIVE' },
+  { id: 'dep-3', staffId: 'staff-blessing', site: 'Admiralty Court Estate', type: 'PERMANENT', from: '2023-11-20', to: null, status: 'ACTIVE' },
+  { id: 'dep-4', staffId: 'staff-tunde', site: 'Bluewater Towers', type: 'PERMANENT', from: '2025-01-10', to: null, status: 'ACTIVE' },
+  { id: 'dep-5', staffId: 'staff-emeka', site: 'Lekki Phase 1 Gate', type: 'TEMPORARY', from: '2026-12-01', to: '2026-12-21', status: 'ACTIVE' },
+  { id: 'dep-6', staffId: 'staff-ibrahim', site: 'Apapa Warehouse', type: 'PERMANENT', from: '2024-08-15', to: null, status: 'ACTIVE' },
+  { id: 'dep-7', staffId: 'staff-hauwa', site: 'Ikoyi Crescent Residence', type: 'PERMANENT', from: '2023-05-02', to: null, status: 'ACTIVE' },
+  { id: 'dep-8', staffId: 'staff-samuel', site: 'Bluewater Towers', type: 'TEMPORARY', from: '2025-09-01', to: '2025-09-30', status: 'ENDED' },
+];
+
+export interface ShiftAssignmentDetail {
+  staffId: string;
+  attendanceStatus: 'CHECKED_IN' | 'ASSIGNED' | 'NO_SHOW' | 'COMPLETED' | 'CANCELLED';
+  checkInTime: string | null;
+}
+
+export interface ShiftRecord {
+  id: string;
+  siteId: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  status: 'SCHEDULED' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED';
+  assignedGuards: ShiftAssignmentDetail[];
+  patrolPlanNames: string[];
+  handoverStatus: 'PENDING' | 'OUTGOING_SUBMITTED' | 'AWAITING_ACKNOWLEDGEMENT' | 'COMPLETED' | 'DISPUTED' | 'ESCALATED' | 'CANCELLED';
+}
+
+export const shifts: ShiftRecord[] = [
+  {
+    id: 'shift-lekki-night',
+    siteId: 'site-lekki',
+    date: '2026-12-12',
+    startTime: '19:00',
+    endTime: '07:00',
+    status: 'IN_PROGRESS',
+    assignedGuards: [
+      { staffId: 'staff-chinedu', attendanceStatus: 'CHECKED_IN', checkInTime: minsAgo(4) },
+      { staffId: 'staff-musa', attendanceStatus: 'CHECKED_IN', checkInTime: minsAgo(12) },
+    ],
+    patrolPlanNames: ['Night perimeter'],
+    handoverStatus: 'PENDING',
+  },
+  {
+    id: 'shift-lekki-day',
+    siteId: 'site-lekki',
+    date: '2026-12-12',
+    startTime: '07:00',
+    endTime: '19:00',
+    status: 'COMPLETED',
+    assignedGuards: [{ staffId: 'staff-emeka', attendanceStatus: 'COMPLETED', checkInTime: minsAgo(780) }],
+    patrolPlanNames: [],
+    handoverStatus: 'COMPLETED',
+  },
+];
