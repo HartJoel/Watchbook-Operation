@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../components/button';
 import { InlineAlert } from '../../components/inline-alert';
 import { PasswordField } from '../../components/password-field';
@@ -9,6 +9,8 @@ import { AuthLayout } from './auth-layout';
 // AUTH-02 Sign in
 export function SignInPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = (location.state as { from?: string } | null)?.from;
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<{ identifier?: string; password?: string }>({});
@@ -32,7 +34,7 @@ export function SignInPage() {
         setFormError('Incorrect email/username or password.');
         return;
       }
-      navigate('/choose-company');
+      navigate(returnTo ?? '/choose-company');
     }, 400);
   };
 

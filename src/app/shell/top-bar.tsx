@@ -2,7 +2,6 @@ import { Bell, ChevronDown, LogOut, Search, Settings, User } from 'lucide-react'
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Avatar } from '../../components/avatar';
-import { cn } from '../../lib/cn';
 import { useDismiss } from '../../lib/use-dismiss';
 import { company, unreadAlertsCount } from '../../lib/mock-data';
 import { useDemo } from '../theme/demo-context';
@@ -63,10 +62,10 @@ export function TopBar({ onOpenCommandPalette }: TopBarProps) {
 
           {menuOpen && (
             <div role="menu" className="absolute right-0 top-full z-20 mt-1 w-56 overflow-hidden rounded-card border border-border bg-surface py-1 shadow-e2">
-              <button role="menuitem" type="button" className={cn('flex w-full items-center gap-2.5 px-3 py-2 text-body-sm text-text hover:bg-surface-sunken')} onClick={() => setMenuOpen(false)}>
+              <Link role="menuitem" to="/account" onClick={() => setMenuOpen(false)} className="flex w-full items-center gap-2.5 px-3 py-2 text-body-sm text-text hover:bg-surface-sunken">
                 <User size={15} className="text-text-tertiary" aria-hidden="true" />
                 My account
-              </button>
+              </Link>
               <Link role="menuitem" to="/settings/company" onClick={() => setMenuOpen(false)} className="flex w-full items-center gap-2.5 px-3 py-2 text-body-sm text-text hover:bg-surface-sunken">
                 <Settings size={15} className="text-text-tertiary" aria-hidden="true" />
                 Company settings

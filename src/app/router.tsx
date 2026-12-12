@@ -1,4 +1,5 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { MyAccountPage } from '../pages/account/my-account-page';
 import { ActivateAccountPage } from '../pages/auth/activate-account-page';
 import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
 import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
@@ -6,6 +7,7 @@ import { ResetPasswordPage } from '../pages/auth/reset-password-page';
 import { SignInPage } from '../pages/auth/sign-in-page';
 import { GalleryPage } from '../pages/gallery-page';
 import { PlaceholderPage } from '../pages/placeholder-page';
+import { SysErrorPage } from '../pages/sys/sys-error-page';
 import { AppShell } from './shell/app-shell';
 import { galleryNavItem, navGroups } from './shell/nav-items';
 
@@ -27,6 +29,8 @@ export const router = createBrowserRouter([
         })),
       ),
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
+      { path: 'account', element: <MyAccountPage /> },
+      { path: '*', element: <SysErrorPage variant="not-found" /> },
     ],
   },
 ]);

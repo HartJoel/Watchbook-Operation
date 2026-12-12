@@ -185,3 +185,18 @@ export const commandPaletteIndex: CommandPaletteEntry[] = [
   ...sites.map((s) => ({ id: s.id, kind: 'Site' as const, label: s.name, sublabel: s.client, path: '/sites' })),
   ...incidents.map((i) => ({ id: i.id, kind: 'Incident' as const, label: i.title, sublabel: i.code, path: '/incidents' })),
 ];
+
+export interface SessionRecord {
+  id: string;
+  device: string;
+  browser: string;
+  city: string;
+  lastActive: string;
+  current: boolean;
+}
+
+export const currentUserSessions: SessionRecord[] = [
+  { id: 'sess-1', device: 'MacBook Pro', browser: 'Chrome on macOS', city: 'Lagos, Nigeria', lastActive: minsAgo(1), current: true },
+  { id: 'sess-2', device: 'iPhone 14', browser: 'Safari on iOS', city: 'Lagos, Nigeria', lastActive: minsAgo(95), current: false },
+  { id: 'sess-3', device: 'Dell Inspiron', browser: 'Edge on Windows', city: 'Abuja, Nigeria', lastActive: minsAgo(4320), current: false },
+];

@@ -6,10 +6,27 @@ import { useTheme } from '../theme/theme-context';
 
 const roles: DemoRole[] = ['Company admin', 'Operations manager', 'Supervisor'];
 
-/** Dev-only panel: lets anyone previewing the app switch theme and role without real auth. */
+function DemoSwitchRow({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className="flex w-full items-center justify-between gap-2 py-1 text-left"
+    >
+      <span className="text-caption text-white/60">{label}</span>
+      <span className={cn('relative h-4 w-7 shrink-0 rounded-full transition-colors', checked ? 'bg-white' : 'bg-white/15')}>
+        <span className={cn('absolute top-0.5 h-3 w-3 rounded-full bg-brand-ink transition-transform', checked ? 'translate-x-[14px]' : 'translate-x-0.5')} />
+      </span>
+    </button>
+  );
+}
+
+/** Dev-only panel: lets anyone previewing the app switch theme, role and the SYS demo states without real auth or a backend. */
 export function DemoControls() {
   const { resolved, setPreference } = useTheme();
-  const { role, setRole } = useDemo();
+  const { role, setRole, slowServicesBanner, setSlowServicesBanner, forceNoAccess, setForceNoAccess, sessionExpired, setSessionExpired } = useDemo();
 
   return (
     <div className="hidden border-t border-white/10 px-3 py-3 lg:block">
@@ -39,7 +56,7 @@ export function DemoControls() {
         </div>
       </div>
 
-      <label className="flex flex-col gap-1">
+      <label className="mb-2.5 flex flex-col gap-1">
         <span className="text-caption text-white/60">Role</span>
         <select
           value={role}
@@ -53,6 +70,12 @@ export function DemoControls() {
           ))}
         </select>
       </label>
+
+      <div className="border-t border-white/10 pt-2">
+        <DemoSwitchRow label="SYS-01 Slow services banner" checked={slowServicesBanner} onChange={setSlowServicesBanner} />
+        <DemoSwitchRow label="SYS-02 No access page" checked={forceNoAccess} onChange={setForceNoAccess} />
+        <DemoSwitchRow label="SYS-03 Session ended" checked={sessionExpired} onChange={setSessionExpired} />
+      </div>
     </div>
   );
 }
