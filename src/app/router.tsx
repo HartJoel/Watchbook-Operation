@@ -12,6 +12,7 @@ import { DeploymentsListPage } from '../pages/deployments/deployments-list-page'
 import { EmployeeProfilePage } from '../pages/employees/employee-profile-page';
 import { EmployeesListPage } from '../pages/employees/employees-list-page';
 import { GalleryPage } from '../pages/gallery-page';
+import { LiveBoardPage } from '../pages/live-board/live-board-page';
 import { PlaceholderPage } from '../pages/placeholder-page';
 import { CompanySettingsPage } from '../pages/settings/company-settings-page';
 import { SiteDetailPage } from '../pages/sites/site-detail-page';
@@ -30,7 +31,8 @@ const placeholderRoutes = navGroups.flatMap((group) =>
         item.path !== '/clients' &&
         item.path !== '/employees' &&
         item.path !== '/deployments' &&
-        item.path !== '/alerts',
+        item.path !== '/alerts' &&
+        item.path !== '/live-board',
     )
     .map((item) => ({
       path: item.path.slice(1),
@@ -49,6 +51,7 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     children: [
       { index: true, element: <Navigate to="/live-board" replace /> },
+      { path: 'live-board', element: <LiveBoardPage /> },
       { path: 'alerts', element: <AlertsPage /> },
       ...placeholderRoutes,
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
