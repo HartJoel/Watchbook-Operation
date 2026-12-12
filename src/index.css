@@ -1,0 +1,216 @@
+@import 'tailwindcss';
+
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+/* Token values: light is the default, [data-theme="night"] overrides. Components
+   never use these hex values directly -- only the Tailwind utilities generated below. */
+:root {
+  --brand-ink: #13294b;
+  --primary: #1c3160;
+  --primary-contrast: #ffffff;
+  --link: #2b4fb8;
+  --accent: #f2a93b;
+
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-sunken: #efede7;
+  --surface-raised: #ffffff;
+  --border: #dad7ce;
+  --border-strong: #8e8a80;
+
+  --text: #161b22;
+  --text-secondary: #4a5361;
+  --text-tertiary: #69707c;
+
+  --tone-ok-fg: #1b6b3a;
+  --tone-ok-tint: #e3f2e7;
+  --tone-ok-solid: #1e7b43;
+  --tone-ok-solid-text: #ffffff;
+
+  --tone-warn-fg: #8a5300;
+  --tone-warn-tint: #fcefd6;
+  --tone-warn-solid: #f2a93b;
+  --tone-warn-solid-text: #2e1e00;
+
+  --tone-critical-fg: #b42318;
+  --tone-critical-tint: #fbe7e5;
+  --tone-critical-solid: #c0271c;
+  --tone-critical-solid-text: #ffffff;
+
+  --tone-active-fg: #0b6e99;
+  --tone-active-tint: #e2f1f8;
+  --tone-active-solid: #0b6e99;
+  --tone-active-solid-text: #ffffff;
+
+  --tone-neutral-fg: #4a5361;
+  --tone-neutral-tint: #ecedef;
+  --tone-neutral-solid: #4a5361;
+  --tone-neutral-solid-text: #ffffff;
+
+  --tone-pending-sync-fg: #5b3fb5;
+  --tone-pending-sync-tint: #eee9fb;
+  --tone-pending-sync-solid: #5b3fb5;
+  --tone-pending-sync-solid-text: #ffffff;
+
+  --shadow-raw-e1: 0 1px 2px rgba(22, 27, 34, 0.06);
+  --shadow-raw-e2: 0 4px 12px rgba(22, 27, 34, 0.1);
+  --shadow-raw-e3: 0 12px 32px rgba(22, 27, 34, 0.18);
+}
+
+[data-theme='night'] {
+  --primary: #7d9bf0;
+  --primary-contrast: #0c1117;
+  --link: #8fb0ff;
+  --accent: #f2a93b;
+
+  --bg: #0c1117;
+  --surface: #141b24;
+  --surface-sunken: #141b24;
+  --surface-raised: #1b2430;
+  --border: #1f2a38;
+  --border-strong: #5a6778;
+
+  --text: #e8ecf1;
+  --text-secondary: #a9b4c2;
+  --text-tertiary: #8995a5;
+
+  --tone-ok-fg: #4cc37a;
+  --tone-ok-tint: #12301f;
+
+  --tone-warn-fg: #f2b54a;
+  --tone-warn-tint: #3a2a0e;
+
+  --tone-critical-fg: #ff8a7f;
+  --tone-critical-tint: #3d1714;
+
+  --tone-active-fg: #5bc0ec;
+  --tone-active-tint: #0e2a3a;
+
+  --tone-neutral-fg: #a9b4c2;
+  --tone-neutral-tint: #1f2833;
+
+  --tone-pending-sync-fg: #b9a5ff;
+  --tone-pending-sync-tint: #251c45;
+
+  --shadow-raw-e1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-raw-e2: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-raw-e3: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+@theme {
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
+
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Web type scale (watchbook-design-system) */
+  --text-display: 30px;
+  --text-display--line-height: 36px;
+  --text-title-1: 24px;
+  --text-title-1--line-height: 32px;
+  --text-title-2: 18px;
+  --text-title-2--line-height: 26px;
+  --text-h3: 15px;
+  --text-h3--line-height: 22px;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-label: 13px;
+  --text-label--line-height: 16px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-mono: 13px;
+  --text-mono--line-height: 18px;
+
+  --color-brand-ink: var(--brand-ink);
+  --color-primary: var(--primary);
+  --color-primary-contrast: var(--primary-contrast);
+  --color-link: var(--link);
+  --color-accent: var(--accent);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-tone-ok-fg: var(--tone-ok-fg);
+  --color-tone-ok-tint: var(--tone-ok-tint);
+  --color-tone-ok-solid: var(--tone-ok-solid);
+  --color-tone-ok-solid-text: var(--tone-ok-solid-text);
+
+  --color-tone-warn-fg: var(--tone-warn-fg);
+  --color-tone-warn-tint: var(--tone-warn-tint);
+  --color-tone-warn-solid: var(--tone-warn-solid);
+  --color-tone-warn-solid-text: var(--tone-warn-solid-text);
+
+  --color-tone-critical-fg: var(--tone-critical-fg);
+  --color-tone-critical-tint: var(--tone-critical-tint);
+  --color-tone-critical-solid: var(--tone-critical-solid);
+  --color-tone-critical-solid-text: var(--tone-critical-solid-text);
+
+  --color-tone-active-fg: var(--tone-active-fg);
+  --color-tone-active-tint: var(--tone-active-tint);
+  --color-tone-active-solid: var(--tone-active-solid);
+  --color-tone-active-solid-text: var(--tone-active-solid-text);
+
+  --color-tone-neutral-fg: var(--tone-neutral-fg);
+  --color-tone-neutral-tint: var(--tone-neutral-tint);
+  --color-tone-neutral-solid: var(--tone-neutral-solid);
+  --color-tone-neutral-solid-text: var(--tone-neutral-solid-text);
+
+  --color-tone-pending-sync-fg: var(--tone-pending-sync-fg);
+  --color-tone-pending-sync-tint: var(--tone-pending-sync-tint);
+  --color-tone-pending-sync-solid: var(--tone-pending-sync-solid);
+  --color-tone-pending-sync-solid-text: var(--tone-pending-sync-solid-text);
+
+  --radius-badge: 4px;
+  --radius-card: 8px;
+  --radius-sheet: 12px;
+
+  --shadow-e1: var(--shadow-raw-e1);
+  --shadow-e2: var(--shadow-raw-e2);
+  --shadow-e3: var(--shadow-raw-e3);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html[data-theme='night'] {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+}
