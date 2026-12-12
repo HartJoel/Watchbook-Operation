@@ -1221,3 +1221,21 @@ export const rosterShifts: ShiftRecord[] = rosterPatterns.flatMap((pattern) =>
 
 shifts.push(...rosterShifts);
 
+export interface RoutineReportSlot {
+  id: string;
+  site: string;
+  staffId: string | null;
+  expectedTime: string;
+  report: { category: string; note: string; hasPhoto: boolean; submittedAt: string } | null;
+}
+
+export const routineReportSlots: RoutineReportSlot[] = [
+  { id: 'rr-1', site: 'Lekki Phase 1 Gate', staffId: 'staff-chinedu', expectedTime: minsAgo(35), report: { category: 'Security check', note: 'All gates secure. Generator running normally.', hasPhoto: true, submittedAt: minsAgo(34) } },
+  { id: 'rr-2', site: 'Lekki Phase 1 Gate', staffId: 'staff-chinedu', expectedTime: minsAgo(155), report: { category: 'Visitor log', note: 'Two deliveries logged, both expected.', hasPhoto: false, submittedAt: minsAgo(150) } },
+  { id: 'rr-3', site: 'Lekki Phase 1 Gate', staffId: 'staff-musa', expectedTime: minsAgo(275), report: null },
+  { id: 'rr-4', site: 'Admiralty Court Estate', staffId: 'staff-blessing', expectedTime: minsAgo(60), report: { category: 'Security check', note: 'Perimeter walked, no issues.', hasPhoto: true, submittedAt: minsAgo(58) } },
+  { id: 'rr-5', site: 'Admiralty Court Estate', staffId: 'staff-blessing', expectedTime: minsAgo(300), report: null },
+  { id: 'rr-6', site: 'Apapa Warehouse', staffId: 'staff-ibrahim', expectedTime: minsAgo(20), report: { category: 'Equipment', note: 'Forklift left running overnight, switched off and reported to supervisor.', hasPhoto: true, submittedAt: minsAgo(15) } },
+  { id: 'rr-7', site: 'Apapa Warehouse', staffId: 'staff-ibrahim', expectedTime: minsAgo(140), report: null },
+];
+
