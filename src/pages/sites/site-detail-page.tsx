@@ -10,6 +10,7 @@ import { SysErrorPage } from '../sys/sys-error-page';
 import { SiteActivityTab } from './site-activity-tab';
 import { SiteCheckpointsTab } from './site-checkpoints-tab';
 import { SiteOverviewTab } from './site-overview-tab';
+import { SitePatrolRoutesTab } from './site-patrol-routes-tab';
 import { SiteSettingsTab } from './site-settings-tab';
 
 // OFC-13 Site detail hub
@@ -51,7 +52,7 @@ export function SiteDetailPage() {
             label: 'Checkpoints',
             content: <SiteCheckpointsTab siteId={site.id} siteName={site.name} siteCode={site.id.replace('site-', '').slice(0, 3).toUpperCase()} />,
           },
-          { value: 'patrol-routes', label: 'Patrol routes', content: placeholder('Patrol routes') },
+          { value: 'patrol-routes', label: 'Patrol routes', content: <SitePatrolRoutesTab siteId={site.id} /> },
           { value: 'deployments', label: 'Deployments', content: placeholder('Deployments') },
           { value: 'shifts', label: 'Shifts', content: placeholder('Shifts') },
           { value: 'settings', label: 'Settings', content: <SiteSettingsTab /> },

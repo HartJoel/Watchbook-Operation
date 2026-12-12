@@ -452,3 +452,26 @@ export const companySettings = {
     graceAfterRoundWindowMinutes: 10,
   },
 };
+
+export interface PatrolRouteRecord {
+  id: string;
+  siteId: string;
+  name: string;
+  checkpointIds: string[];
+  durationMinutes: number;
+  version: number;
+  status: 'ACTIVE' | 'DRAFT' | 'RETIRED';
+}
+
+export const patrolRoutes: PatrolRouteRecord[] = [
+  {
+    id: 'route-night-perimeter',
+    siteId: 'site-lekki',
+    name: 'Night perimeter',
+    checkpointIds: ['cp-lk-01', 'cp-lk-02', 'cp-lk-03', 'cp-lk-04', 'cp-lk-05', 'cp-lk-06'],
+    durationMinutes: 40,
+    version: 3,
+    status: 'ACTIVE',
+  },
+];
+
