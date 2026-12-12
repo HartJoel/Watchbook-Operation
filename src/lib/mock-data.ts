@@ -200,3 +200,31 @@ export const currentUserSessions: SessionRecord[] = [
   { id: 'sess-2', device: 'iPhone 14', browser: 'Safari on iOS', city: 'Lagos, Nigeria', lastActive: minsAgo(95), current: false },
   { id: 'sess-3', device: 'Dell Inspiron', browser: 'Edge on Windows', city: 'Abuja, Nigeria', lastActive: minsAgo(4320), current: false },
 ];
+
+/** Shown as "Last changed by <name> ·  <date>" under each settings section. */
+export const lastChangedAt = '2026-11-26T13:02:00Z';
+
+export const companySettings = {
+  profile: {
+    name: company.name,
+    rcNumber: 'RC 1904522',
+    address: '48 Adeola Odeku Street, Victoria Island, Lagos',
+    phone: '+234 802 555 0133',
+    email: 'ops@ikengaguard.ng',
+    timeZone: 'Africa/Lagos (WAT)',
+  },
+  attendance: {
+    lateGraceMinutes: 10,
+    checkOutGraceMinutes: 15,
+    checkInMethod: 'QR_AND_LOCATION' as 'QR_AND_LOCATION' | 'QR_ONLY' | 'LOCATION_ONLY',
+    outsideSiteArea: 'REJECT' as 'REJECT' | 'ACCEPT_AND_FLAG',
+    requireQrForCheckOut: true,
+  },
+  sites: {
+    defaultRadiusMeters: 100,
+  },
+  patrols: {
+    flagOutOfOrderScans: true,
+    graceAfterRoundWindowMinutes: 10,
+  },
+};

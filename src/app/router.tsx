@@ -7,9 +7,19 @@ import { ResetPasswordPage } from '../pages/auth/reset-password-page';
 import { SignInPage } from '../pages/auth/sign-in-page';
 import { GalleryPage } from '../pages/gallery-page';
 import { PlaceholderPage } from '../pages/placeholder-page';
+import { CompanySettingsPage } from '../pages/settings/company-settings-page';
 import { SysErrorPage } from '../pages/sys/sys-error-page';
 import { AppShell } from './shell/app-shell';
 import { galleryNavItem, navGroups } from './shell/nav-items';
+
+const placeholderRoutes = navGroups.flatMap((group) =>
+  group.items
+    .filter((item) => item.path !== '/settings/company')
+    .map((item) => ({
+      path: item.path.slice(1),
+      element: <PlaceholderPage title={item.label} group={group.label} />,
+    })),
+);
 
 export const router = createBrowserRouter([
   { path: '/sign-in', element: <SignInPage /> },
@@ -22,14 +32,10 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     children: [
       { index: true, element: <Navigate to="/live-board" replace /> },
-      ...navGroups.flatMap((group) =>
-        group.items.map((item) => ({
-          path: item.path.slice(1),
-          element: <PlaceholderPage title={item.label} group={group.label} />,
-        })),
-      ),
+      ...placeholderRoutes,
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },
+      { path: 'settings/company', element: <CompanySettingsPage /> },
       { path: '*', element: <SysErrorPage variant="not-found" /> },
     ],
   },
