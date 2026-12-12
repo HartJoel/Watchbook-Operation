@@ -7,6 +7,8 @@ import { ChooseCompanyPage } from '../pages/auth/choose-company-page';
 import { ForgotPasswordPage } from '../pages/auth/forgot-password-page';
 import { ResetPasswordPage } from '../pages/auth/reset-password-page';
 import { SignInPage } from '../pages/auth/sign-in-page';
+import { EmployeeProfilePage } from '../pages/employees/employee-profile-page';
+import { EmployeesListPage } from '../pages/employees/employees-list-page';
 import { GalleryPage } from '../pages/gallery-page';
 import { PlaceholderPage } from '../pages/placeholder-page';
 import { CompanySettingsPage } from '../pages/settings/company-settings-page';
@@ -19,7 +21,7 @@ import { galleryNavItem, navGroups } from './shell/nav-items';
 
 const placeholderRoutes = navGroups.flatMap((group) =>
   group.items
-    .filter((item) => item.path !== '/settings/company' && item.path !== '/sites' && item.path !== '/clients')
+    .filter((item) => item.path !== '/settings/company' && item.path !== '/sites' && item.path !== '/clients' && item.path !== '/employees')
     .map((item) => ({
       path: item.path.slice(1),
       element: <PlaceholderPage title={item.label} group={group.label} />,
@@ -43,6 +45,8 @@ export const router = createBrowserRouter([
       { path: 'settings/company', element: <CompanySettingsPage /> },
       { path: 'clients', element: <ClientsListPage /> },
       { path: 'clients/:id', element: <ClientDetailPage /> },
+      { path: 'employees', element: <EmployeesListPage /> },
+      { path: 'employees/:id', element: <EmployeeProfilePage /> },
       { path: 'sites', element: <SitesListPage /> },
       { path: 'sites/new', element: <SiteFormPage /> },
       { path: 'sites/:id/edit', element: <SiteFormPage /> },

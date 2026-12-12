@@ -475,3 +475,297 @@ export const patrolRoutes: PatrolRouteRecord[] = [
   },
 ];
 
+export type JobRole = 'GUARD' | 'SUPERVISOR' | 'OFFICE';
+export type EmploymentType = 'FULL_TIME' | 'CONTRACT' | 'CASUAL';
+export type AppAccountStatus = 'ACTIVE' | 'NOT_CREATED' | 'LOCKED';
+export type AppRole = 'GUARD' | 'SUPERVISOR' | 'OPERATIONS_MANAGER' | 'COMPANY_ADMIN';
+
+export interface StaffAppAccount {
+  status: AppAccountStatus;
+  identifier?: string;
+  role: AppRole;
+  lastSignIn: string | null;
+  registeredPhone?: string;
+}
+
+export interface StaffHistoryEntry {
+  id: string;
+  time: string;
+  event: string;
+}
+
+export interface StaffRecord {
+  id: string;
+  staffNumber: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  jobRole: JobRole;
+  employmentType: EmploymentType;
+  startDate: string;
+  licenceNumber?: string;
+  licenceExpiry?: string;
+  site: string;
+  employmentStatus: 'ACTIVE' | 'INACTIVE';
+  appAccount: StaffAppAccount;
+  monthlyStats: { daysWorked: number; lateCount: number; incidentCount: number };
+  history: StaffHistoryEntry[];
+}
+
+export function staffFullName(staff: StaffRecord): string {
+  return `${staff.firstName} ${staff.lastName}`;
+}
+
+export const staffMembers: StaffRecord[] = [
+  {
+    id: 'staff-chinedu',
+    staffNumber: 'WB-0142',
+    firstName: 'Chinedu',
+    lastName: 'Okafor',
+    phone: '+234 802 111 2222',
+    email: '',
+    address: '14 Ajose Adeogun Street, Lekki, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'FULL_TIME',
+    startDate: '2024-03-04',
+    licenceNumber: 'NSCDC-LA-22104',
+    licenceExpiry: '2027-03-04',
+    site: 'Lekki Phase 1 Gate',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'chinedu.okafor', role: 'GUARD', lastSignIn: minsAgo(4), registeredPhone: '+234 802 111 2222' },
+    monthlyStats: { daysWorked: 18, lateCount: 1, incidentCount: 0 },
+    history: [{ id: 'h-chinedu-1', time: '2024-03-04T08:00:00Z', event: 'Joined as a guard at Lekki Phase 1 Gate.' }],
+  },
+  {
+    id: 'staff-musa',
+    staffNumber: 'WB-0157',
+    firstName: 'Musa',
+    lastName: 'Abdullahi',
+    phone: '+234 803 222 3333',
+    email: '',
+    address: '9 Freedom Way, Lekki, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'FULL_TIME',
+    startDate: '2024-06-01',
+    licenceNumber: 'NSCDC-LA-22187',
+    licenceExpiry: '2027-06-01',
+    site: 'Lekki Phase 1 Gate',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'musa.abdullahi', role: 'GUARD', lastSignIn: minsAgo(12), registeredPhone: '+234 803 222 3333' },
+    monthlyStats: { daysWorked: 17, lateCount: 3, incidentCount: 1 },
+    history: [{ id: 'h-musa-1', time: '2024-06-01T08:00:00Z', event: 'Joined as a guard at Lekki Phase 1 Gate.' }],
+  },
+  {
+    id: 'staff-blessing',
+    staffNumber: 'WB-0163',
+    firstName: 'Blessing',
+    lastName: 'Eze',
+    phone: '+234 805 333 4444',
+    email: '',
+    address: '3 Glover Road, Ikoyi, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'FULL_TIME',
+    startDate: '2023-11-20',
+    licenceNumber: 'NSCDC-LA-21960',
+    licenceExpiry: '2026-11-20',
+    site: 'Admiralty Court Estate',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'NOT_CREATED', role: 'GUARD', lastSignIn: null },
+    monthlyStats: { daysWorked: 19, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-blessing-1', time: '2023-11-20T08:00:00Z', event: 'Joined as a guard at Admiralty Court Estate.' }],
+  },
+  {
+    id: 'staff-tunde',
+    staffNumber: 'WB-0171',
+    firstName: 'Tunde',
+    lastName: 'Adeyemi',
+    phone: '+234 806 444 5555',
+    email: '',
+    address: '27 Marina Road, Lagos Island, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'CONTRACT',
+    startDate: '2025-01-10',
+    licenceNumber: 'NSCDC-LA-23041',
+    licenceExpiry: '2028-01-10',
+    site: 'Bluewater Towers',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'LOCKED', identifier: 'tunde.adeyemi', role: 'GUARD', lastSignIn: minsAgo(4300), registeredPhone: '+234 806 444 5555' },
+    monthlyStats: { daysWorked: 14, lateCount: 2, incidentCount: 0 },
+    history: [
+      { id: 'h-tunde-1', time: '2025-01-10T08:00:00Z', event: 'Joined as a guard at Bluewater Towers.' },
+      { id: 'h-tunde-2', time: minsAgo(140), event: 'App account locked after a missed shift.' },
+    ],
+  },
+  {
+    id: 'staff-emeka',
+    staffNumber: 'WB-0178',
+    firstName: 'Emeka',
+    lastName: 'Nwosu',
+    phone: '+234 807 555 6666',
+    email: '',
+    address: '5 Chevron Drive, Lekki, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'CASUAL',
+    startDate: '2025-07-02',
+    licenceNumber: 'NSCDC-LA-23510',
+    licenceExpiry: '2028-07-02',
+    site: 'Lekki Phase 1 Gate',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'NOT_CREATED', role: 'GUARD', lastSignIn: null },
+    monthlyStats: { daysWorked: 9, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-emeka-1', time: '2025-07-02T08:00:00Z', event: 'Joined as a day-relief guard at Lekki Phase 1 Gate.' }],
+  },
+  {
+    id: 'staff-ibrahim',
+    staffNumber: 'WB-0184',
+    firstName: 'Ibrahim',
+    lastName: 'Sule',
+    phone: '+234 808 666 7777',
+    email: '',
+    address: '18 Creek Road, Apapa, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'FULL_TIME',
+    startDate: '2024-08-15',
+    licenceNumber: 'NSCDC-LA-22390',
+    licenceExpiry: '2027-08-15',
+    site: 'Apapa Warehouse',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'ibrahim.sule', role: 'GUARD', lastSignIn: minsAgo(18), registeredPhone: '+234 808 666 7777' },
+    monthlyStats: { daysWorked: 20, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-ibrahim-1', time: '2024-08-15T08:00:00Z', event: 'Joined as a guard at Apapa Warehouse.' }],
+  },
+  {
+    id: 'staff-samuel',
+    staffNumber: 'WB-0190',
+    firstName: 'Samuel',
+    lastName: 'Ojo',
+    phone: '+234 809 777 8888',
+    email: '',
+    address: '2 Allen Avenue, Ikeja, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'CASUAL',
+    startDate: '2025-09-01',
+    licenceNumber: 'NSCDC-LA-23688',
+    licenceExpiry: '2028-09-01',
+    site: 'Unassigned',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'NOT_CREATED', role: 'GUARD', lastSignIn: null },
+    monthlyStats: { daysWorked: 4, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-samuel-1', time: '2025-09-01T08:00:00Z', event: 'Joined as a reserve guard, not yet deployed.' }],
+  },
+  {
+    id: 'staff-hauwa',
+    staffNumber: 'WB-0195',
+    firstName: 'Hauwa',
+    lastName: 'Garba',
+    phone: '+234 810 888 9999',
+    email: '',
+    address: '11 Bourdillon Road, Ikoyi, Lagos',
+    jobRole: 'GUARD',
+    employmentType: 'FULL_TIME',
+    startDate: '2023-05-02',
+    licenceNumber: 'NSCDC-LA-21500',
+    licenceExpiry: '2026-05-02',
+    site: 'Ikoyi Crescent Residence',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'hauwa.garba', role: 'GUARD', lastSignIn: minsAgo(9), registeredPhone: '+234 810 888 9999' },
+    monthlyStats: { daysWorked: 20, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-hauwa-1', time: '2023-05-02T08:00:00Z', event: 'Joined as a guard at Ikoyi Crescent Residence.' }],
+  },
+  {
+    id: 'staff-grace',
+    staffNumber: 'WB-0011',
+    firstName: 'Grace',
+    lastName: 'Okonkwo',
+    phone: '+234 811 999 0000',
+    email: 'grace.okonkwo@ikengaguard.ng',
+    address: '6 Admiralty Way, Lekki, Lagos',
+    jobRole: 'SUPERVISOR',
+    employmentType: 'FULL_TIME',
+    startDate: '2022-02-14',
+    licenceNumber: 'NSCDC-LA-19802',
+    licenceExpiry: '2026-02-14',
+    site: 'Lekki Phase 1 Gate',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'grace.okonkwo', role: 'SUPERVISOR', lastSignIn: minsAgo(2), registeredPhone: '+234 811 999 0000' },
+    monthlyStats: { daysWorked: 21, lateCount: 0, incidentCount: 0 },
+    history: [
+      { id: 'h-grace-1', time: '2022-02-14T08:00:00Z', event: 'Joined as a guard at Lekki Phase 1 Gate.' },
+      { id: 'h-grace-2', time: '2023-09-01T08:00:00Z', event: 'Promoted to supervisor.' },
+    ],
+  },
+  {
+    id: 'staff-aliyu',
+    staffNumber: 'WB-0012',
+    firstName: 'Aliyu',
+    lastName: 'Bello',
+    phone: '+234 812 000 1111',
+    email: 'aliyu.bello@ikengaguard.ng',
+    address: '4 Wharf Road, Apapa, Lagos',
+    jobRole: 'SUPERVISOR',
+    employmentType: 'FULL_TIME',
+    startDate: '2022-06-20',
+    licenceNumber: 'NSCDC-LA-19955',
+    licenceExpiry: '2026-06-20',
+    site: 'Apapa Warehouse',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'aliyu.bello', role: 'SUPERVISOR', lastSignIn: minsAgo(30), registeredPhone: '+234 812 000 1111' },
+    monthlyStats: { daysWorked: 21, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-aliyu-1', time: '2022-06-20T08:00:00Z', event: 'Joined as a supervisor at Apapa Warehouse.' }],
+  },
+  {
+    id: 'staff-kelechi',
+    staffNumber: 'WB-0002',
+    firstName: 'Kelechi',
+    lastName: 'Obi',
+    phone: '+234 813 111 2222',
+    email: 'kelechi.obi@ikengaguard.ng',
+    address: '48 Adeola Odeku Street, Victoria Island, Lagos',
+    jobRole: 'OFFICE',
+    employmentType: 'FULL_TIME',
+    startDate: '2021-01-05',
+    site: 'Head office',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'kelechi.obi@ikengaguard.ng', role: 'COMPANY_ADMIN', lastSignIn: minsAgo(20), registeredPhone: '+234 813 111 2222' },
+    monthlyStats: { daysWorked: 21, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-kelechi-1', time: '2021-01-05T08:00:00Z', event: 'Joined as company admin.' }],
+  },
+  {
+    id: 'staff-funmi',
+    staffNumber: 'WB-0003',
+    firstName: 'Funmi',
+    lastName: 'Bakare',
+    phone: '+234 814 222 3333',
+    email: 'funmi.bakare@ikengaguard.ng',
+    address: '48 Adeola Odeku Street, Victoria Island, Lagos',
+    jobRole: 'OFFICE',
+    employmentType: 'FULL_TIME',
+    startDate: '2021-09-13',
+    site: 'Head office',
+    employmentStatus: 'ACTIVE',
+    appAccount: { status: 'ACTIVE', identifier: 'funmi.bakare@ikengaguard.ng', role: 'OPERATIONS_MANAGER', lastSignIn: minsAgo(6), registeredPhone: '+234 814 222 3333' },
+    monthlyStats: { daysWorked: 21, lateCount: 0, incidentCount: 0 },
+    history: [{ id: 'h-funmi-1', time: '2021-09-13T08:00:00Z', event: 'Joined as operations manager.' }],
+  },
+];
+
+export interface AttendanceRecord {
+  id: string;
+  staffId: string;
+  checkIn: string;
+  checkOut: string | null;
+  arrivalStatus: 'ON_TIME' | 'LATE' | 'EARLY';
+  geofenceResult: 'INSIDE' | 'OUTSIDE' | 'UNKNOWN';
+}
+
+export const attendanceRecords: AttendanceRecord[] = [
+  { id: 'att-1', staffId: 'staff-chinedu', checkIn: minsAgo(4), checkOut: null, arrivalStatus: 'ON_TIME', geofenceResult: 'INSIDE' },
+  { id: 'att-2', staffId: 'staff-chinedu', checkIn: minsAgo(1450), checkOut: minsAgo(730), arrivalStatus: 'ON_TIME', geofenceResult: 'INSIDE' },
+  { id: 'att-3', staffId: 'staff-chinedu', checkIn: minsAgo(2890), checkOut: minsAgo(2170), arrivalStatus: 'LATE', geofenceResult: 'INSIDE' },
+  { id: 'att-4', staffId: 'staff-musa', checkIn: minsAgo(12), checkOut: null, arrivalStatus: 'LATE', geofenceResult: 'INSIDE' },
+  { id: 'att-5', staffId: 'staff-musa', checkIn: minsAgo(1460), checkOut: minsAgo(740), arrivalStatus: 'LATE', geofenceResult: 'INSIDE' },
+  { id: 'att-6', staffId: 'staff-ibrahim', checkIn: minsAgo(18), checkOut: null, arrivalStatus: 'ON_TIME', geofenceResult: 'OUTSIDE' },
+];
+
