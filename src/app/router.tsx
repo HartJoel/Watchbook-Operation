@@ -8,13 +8,16 @@ import { SignInPage } from '../pages/auth/sign-in-page';
 import { GalleryPage } from '../pages/gallery-page';
 import { PlaceholderPage } from '../pages/placeholder-page';
 import { CompanySettingsPage } from '../pages/settings/company-settings-page';
+import { SiteDetailPage } from '../pages/sites/site-detail-page';
+import { SiteFormPage } from '../pages/sites/site-form-page';
+import { SitesListPage } from '../pages/sites/sites-list-page';
 import { SysErrorPage } from '../pages/sys/sys-error-page';
 import { AppShell } from './shell/app-shell';
 import { galleryNavItem, navGroups } from './shell/nav-items';
 
 const placeholderRoutes = navGroups.flatMap((group) =>
   group.items
-    .filter((item) => item.path !== '/settings/company')
+    .filter((item) => item.path !== '/settings/company' && item.path !== '/sites')
     .map((item) => ({
       path: item.path.slice(1),
       element: <PlaceholderPage title={item.label} group={group.label} />,
@@ -36,6 +39,10 @@ export const router = createBrowserRouter([
       { path: galleryNavItem.path.slice(1), element: <GalleryPage /> },
       { path: 'account', element: <MyAccountPage /> },
       { path: 'settings/company', element: <CompanySettingsPage /> },
+      { path: 'sites', element: <SitesListPage /> },
+      { path: 'sites/new', element: <SiteFormPage /> },
+      { path: 'sites/:id/edit', element: <SiteFormPage /> },
+      { path: 'sites/:id', element: <SiteDetailPage /> },
       { path: '*', element: <SysErrorPage variant="not-found" /> },
     ],
   },

@@ -1,6 +1,9 @@
 // Demo cast shared by every screen, so the app tells one consistent story.
 // "Today" is treated as now, so relative times stay sensible across sessions.
 
+const now = Date.now();
+const minsAgo = (m: number) => new Date(now - m * 60_000).toISOString();
+
 export type DemoRole = 'Company admin' | 'Operations manager' | 'Supervisor';
 
 export interface DemoUser {
@@ -43,6 +46,14 @@ export interface SiteRecord {
   id: string;
   name: string;
   client: string;
+  address: string;
+  status: 'ACTIVE' | 'INACTIVE';
+  supervisors: string[];
+  guardsPerShift: { day: number; night: number };
+  radiusMeters: number;
+  lat: number;
+  lng: number;
+  postInstructions: string;
   guardsOnDuty: number;
   guardsRequired: number;
   late: number;
@@ -54,11 +65,128 @@ export interface SiteRecord {
 }
 
 export const sites: SiteRecord[] = [
-  { id: 'site-lekki', name: 'Lekki Phase 1 Gate', client: 'Admiralty Holdings', guardsOnDuty: 2, guardsRequired: 3, late: 1, missing: 0, patrolDone: 3, patrolTotal: 6, openIncidents: 1, critical: true },
-  { id: 'site-admiralty', name: 'Admiralty Court Estate', client: 'Admiralty Holdings', guardsOnDuty: 1, guardsRequired: 1, late: 0, missing: 0, patrolDone: 2, patrolTotal: 4, openIncidents: 0, critical: false },
-  { id: 'site-bluewater', name: 'Bluewater Towers', client: 'Bluewater Properties', guardsOnDuty: 0, guardsRequired: 1, late: 0, missing: 1, patrolDone: 0, patrolTotal: 4, openIncidents: 1, critical: true },
-  { id: 'site-apapa', name: 'Apapa Warehouse', client: 'Keystone Logistics', guardsOnDuty: 1, guardsRequired: 2, late: 0, missing: 1, patrolDone: 1, patrolTotal: 4, openIncidents: 0, critical: false },
-  { id: 'site-ikoyi', name: 'Ikoyi Crescent Residence', client: 'Mr Femi Lawal', guardsOnDuty: 1, guardsRequired: 1, late: 0, missing: 0, patrolDone: 4, patrolTotal: 4, openIncidents: 0, critical: false },
+  {
+    id: 'site-lekki',
+    name: 'Lekki Phase 1 Gate',
+    client: 'Admiralty Holdings',
+    address: '12 Admiralty Way, Lekki Phase 1, Lagos',
+    status: 'ACTIVE',
+    supervisors: ['Grace Okonkwo'],
+    guardsPerShift: { day: 1, night: 2 },
+    radiusMeters: 100,
+    lat: 6.4406,
+    lng: 3.4785,
+    postInstructions: 'Log every visitor at the gate. Do not let delivery vehicles past the barrier without a call-ahead.',
+    guardsOnDuty: 2,
+    guardsRequired: 3,
+    late: 1,
+    missing: 0,
+    patrolDone: 3,
+    patrolTotal: 6,
+    openIncidents: 1,
+    critical: true,
+  },
+  {
+    id: 'site-admiralty',
+    name: 'Admiralty Court Estate',
+    client: 'Admiralty Holdings',
+    address: '4 Admiralty Court Close, Lekki, Lagos',
+    status: 'ACTIVE',
+    supervisors: ['Grace Okonkwo'],
+    guardsPerShift: { day: 1, night: 1 },
+    radiusMeters: 80,
+    lat: 6.449,
+    lng: 3.472,
+    postInstructions: 'Residents only past the inner gate. Visitors wait at the gatehouse to be signed in.',
+    guardsOnDuty: 1,
+    guardsRequired: 1,
+    late: 0,
+    missing: 0,
+    patrolDone: 2,
+    patrolTotal: 4,
+    openIncidents: 0,
+    critical: false,
+  },
+  {
+    id: 'site-bluewater',
+    name: 'Bluewater Towers',
+    client: 'Bluewater Properties',
+    address: '8 Marina Road, Lagos Island, Lagos',
+    status: 'ACTIVE',
+    supervisors: [],
+    guardsPerShift: { day: 1, night: 1 },
+    radiusMeters: 120,
+    lat: 6.4531,
+    lng: 3.3958,
+    postInstructions: 'Lobby desk must be staffed at all times. Check contractor IDs against the day\'s work order.',
+    guardsOnDuty: 0,
+    guardsRequired: 1,
+    late: 0,
+    missing: 1,
+    patrolDone: 0,
+    patrolTotal: 4,
+    openIncidents: 1,
+    critical: true,
+  },
+  {
+    id: 'site-apapa',
+    name: 'Apapa Warehouse',
+    client: 'Keystone Logistics',
+    address: '21 Wharf Road, Apapa, Lagos',
+    status: 'ACTIVE',
+    supervisors: ['Aliyu Bello'],
+    guardsPerShift: { day: 1, night: 1 },
+    radiusMeters: 150,
+    lat: 6.4474,
+    lng: 3.3598,
+    postInstructions: 'Weigh every outgoing truck and match it against the manifest before opening the gate.',
+    guardsOnDuty: 1,
+    guardsRequired: 2,
+    late: 0,
+    missing: 1,
+    patrolDone: 1,
+    patrolTotal: 4,
+    openIncidents: 0,
+    critical: false,
+  },
+  {
+    id: 'site-ikoyi',
+    name: 'Ikoyi Crescent Residence',
+    client: 'Mr Femi Lawal',
+    address: '15 Bourdillon Crescent, Ikoyi, Lagos',
+    status: 'INACTIVE',
+    supervisors: [],
+    guardsPerShift: { day: 0, night: 1 },
+    radiusMeters: 60,
+    lat: 6.4541,
+    lng: 3.4316,
+    postInstructions: 'Family and listed staff only. Call the house line before letting anyone else through.',
+    guardsOnDuty: 1,
+    guardsRequired: 1,
+    late: 0,
+    missing: 0,
+    patrolDone: 4,
+    patrolTotal: 4,
+    openIncidents: 0,
+    critical: false,
+  },
+];
+
+export interface SiteActivityEntry {
+  id: string;
+  siteId: string;
+  time: string;
+  person: string;
+  change: string;
+  type: 'check-in' | 'patrol' | 'incident' | 'handover';
+}
+
+export const siteActivityLog: SiteActivityEntry[] = [
+  { id: 'sa-1', siteId: 'site-lekki', time: minsAgo(4), person: 'Chinedu Okafor', change: 'Checked in for the night shift.', type: 'check-in' },
+  { id: 'sa-2', siteId: 'site-lekki', time: minsAgo(12), person: 'Musa Abdullahi', change: 'Checked in 12 minutes late.', type: 'check-in' },
+  { id: 'sa-3', siteId: 'site-lekki', time: minsAgo(35), person: 'Chinedu Okafor', change: 'Completed round 3 of 6 on the Night perimeter route.', type: 'patrol' },
+  { id: 'sa-4', siteId: 'site-lekki', time: minsAgo(85), person: 'Musa Abdullahi', change: 'Reported suspicious activity near the back fence.', type: 'incident' },
+  { id: 'sa-5', siteId: 'site-lekki', time: minsAgo(610), person: 'Emeka Nwosu', change: 'Handed over to the night shift.', type: 'handover' },
 ];
 
 export interface ClientRecord {
@@ -85,9 +213,6 @@ export interface EmployeeRecord {
   shift: 'Day' | 'Night';
   lastSeen: string;
 }
-
-const now = Date.now();
-const minsAgo = (m: number) => new Date(now - m * 60_000).toISOString();
 
 export const employees: EmployeeRecord[] = [
   { id: 'emp-chinedu', staffNumber: 'WB-0142', name: 'Chinedu Okafor', role: 'Guard', site: 'Lekki Phase 1 Gate', status: 'CHECKED_IN', shift: 'Night', lastSeen: minsAgo(4) },
@@ -182,7 +307,7 @@ export const commandPaletteIndex: CommandPaletteEntry[] = [
   ...employees
     .filter((e) => e.role === 'Guard')
     .map((e) => ({ id: e.id, kind: 'Guard' as const, label: e.name, sublabel: `${e.staffNumber} · ${e.site}`, path: '/employees' })),
-  ...sites.map((s) => ({ id: s.id, kind: 'Site' as const, label: s.name, sublabel: s.client, path: '/sites' })),
+  ...sites.map((s) => ({ id: s.id, kind: 'Site' as const, label: s.name, sublabel: s.client, path: `/sites/${s.id}` })),
   ...incidents.map((i) => ({ id: i.id, kind: 'Incident' as const, label: i.title, sublabel: i.code, path: '/incidents' })),
 ];
 
